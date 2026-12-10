@@ -94,32 +94,61 @@ select,input,textarea{border-radius:12px;border:1px solid var(--line);background
 .tabs button[aria-selected="true"]{color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--panel));box-shadow:inset 0 -4px 0 var(--accent)}
 .panel{padding:16px 14px 20px}
 .panel[hidden]{display:none}
-.turnbox{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+/* Play panel: one clear flow — whose turn, what to do now, then numbered choices.
+   Story detail (chapter, quest, factions, log) sits in expandable sections below. */
+.turnbox{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .turnbox>div:first-child{flex:1 1 100%}
-.turnbox .who{font-size:21px;font-weight:900}
-.turnbox .sub{color:var(--muted);font-size:14px;font-weight:600;line-height:1.45}
-.ap{font-family:var(--font-mono);font-weight:700;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:13px}
+.turnbox .who{font-size:23px;font-weight:900;line-height:1.15}
+.turnbox .sub{color:var(--muted);font-size:14px;font-weight:600;line-height:1.45;margin-top:2px}
+.ap{font-weight:800;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:13.5px}
+.ap .pipdot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--accent);margin-right:5px;vertical-align:-1px}
+.ap .pipdot.spent{background:transparent;border:2px solid var(--line)}
+.nextstep{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1.5px solid var(--accent);border-radius:13px;padding:12px 14px;margin-bottom:12px;line-height:1.5;font-size:15px}
+.nextstep b{font-weight:900}
+.play-step{border-top:2px solid var(--line);padding-top:16px;margin-top:18px}
+.step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.step-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueprint);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+.step-head h3{margin:0;font-size:19px;font-family:var(--font-display);flex:1 1 auto}
+.cost-pill{flex:none;font-size:12.5px;font-weight:900;padding:6px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.cost-pill.free{background:color-mix(in srgb,var(--accent) 14%,var(--panel));border-color:var(--accent);color:var(--good)}
+.step-intro{margin:0 0 12px;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.55}
+details.context-box,details.fun-details,details.fine-tune,details.more-ideas{border:1px solid var(--line);border-radius:13px;background:var(--panel2);margin-top:14px}
+details.context-box>summary,details.fun-details>summary,details.fine-tune>summary,details.more-ideas>summary{cursor:pointer;font-weight:800;min-height:54px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;line-height:1.4}
+details.context-box>summary small,details.fun-details>summary small{display:block;flex:1 1 100%;color:var(--muted);font-weight:600;font-size:13px}
+details.context-box .context-body{padding:2px 12px 12px}
+details.fun-details{background:var(--panel);margin-top:10px}
+details.fun-details .funcard{border:0;border-top:1px dashed var(--line);border-radius:0}
+details.fine-tune,details.more-ideas{background:var(--panel)}
+details.fine-tune .row{padding:0 12px 12px;margin-top:0}
+details.more-ideas .chips{padding:0 12px 12px;margin-top:0}
+details.why{margin-top:8px}
+details.why>summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;color:var(--blue)}
+.free-grid{display:grid;gap:9px}
+.free-grid .bankrow{margin:0}
+.free-grid>button{min-height:54px;font-size:15.5px}
 .turnbtns{flex:1 1 170px}
 .turnbtns button{width:100%;min-height:54px;font-size:16px}
-.quest{border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:12px;background:var(--panel2);line-height:1.55;font-size:14.5px}
+.quest{border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:4px;background:var(--panel);line-height:1.55;font-size:14.5px}
 .quest b{font-family:var(--font-display);letter-spacing:.02em}
-.gm{border:2px solid var(--gold);background:color-mix(in srgb,var(--amber) 8%,var(--panel));border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.55}
-.gm .gmlab{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.gm .narration{font-family:var(--font-serif);font-size:17px}
+.gm{border:1.5px solid var(--gold);background:color-mix(in srgb,var(--amber) 8%,var(--panel));border-radius:14px;padding:13px 14px;margin-bottom:4px;line-height:1.55}
+.gm .gmlab{font-size:12.5px;font-weight:900;color:var(--gold);margin-bottom:4px}
+.gm .narration{font-size:15.5px}
 .gm .outcome{margin-top:8px;font-size:14.5px}
 .rollmath{font-family:var(--font-mono);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:10px;line-height:1.65;white-space:pre-line;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.action{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--panel));border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.55}
-.action h3{margin:0 0 6px;font-size:18px;font-family:var(--font-display)}
+.action{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--panel));border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.55}
+.action .actionlab{font-size:12.5px;font-weight:900;color:var(--gold);margin-bottom:3px}
+.action h3{margin:0 0 6px;font-size:19px;font-family:var(--font-display)}
 .action p{margin:0 0 10px;line-height:1.55}
 .opt{display:block;width:100%;min-height:56px;text-align:left;margin-top:9px;padding:13px 14px;background:var(--panel);font-size:15.5px}
 .opt small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.45;font-size:13.5px}
 .opt:not(:disabled):hover{border-color:var(--accent)}
 h4.sec{margin:20px 0 9px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 h4.sec:first-child{margin-top:0}
-.composer textarea{min-height:92px;resize:vertical;line-height:1.5}
-.composer .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.composer .row label:first-child{grid-column:1/-1}
+.composer{margin-top:14px}
+.composer textarea{min-height:76px;resize:vertical;line-height:1.5}
+.composer .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .composer label{font-size:13px;font-weight:800;color:var(--muted);display:grid;gap:5px;min-width:0}
+.composer>label{margin-top:10px}
 .composer select{min-height:52px}
 .composer .rollrow{margin-top:11px}
 .composer .rollrow button{width:100%;min-height:58px;font-size:16.5px;padding:14px}
@@ -236,8 +265,6 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
 .contract button{width:100%;min-height:52px;margin-top:10px;font-size:15px}
 .decisions{font-size:14px;line-height:1.55;color:var(--muted)}
 
-.gate{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--panel));border-radius:12px;padding:11px 13px;margin:0 0 12px;font-weight:700;line-height:1.5;font-size:14.5px}
-.gate[hidden]{display:none}
 .district.locked{opacity:.78;cursor:help}
 .district-banner{margin-top:9px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:var(--shadow);color:#10202f}
 .district-banner .db-text{font-size:15px;line-height:1.45;min-width:0}
@@ -248,11 +275,10 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
   .district-banner{flex-direction:column;align-items:stretch}
   .district-banner .db-shortcut{width:100%}
 }
-.funbox{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 7%,var(--panel));border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.55}
-.funbox>h3{margin:0 0 4px;font-family:var(--font-display);font-size:19px}
-.funbox .funsub{color:var(--muted);font-size:13.5px;font-weight:600;margin-bottom:11px}
-.fungrid{display:grid;gap:10px}
-.funcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px}
+.fun-active{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 7%,var(--panel));border-radius:14px;padding:14px;line-height:1.55;font-size:14.5px}
+.fun-active h4{margin:0 0 6px;font-size:17px;font-family:var(--font-display)}
+.fun-active p{margin:0 0 9px}
+.funcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px;line-height:1.55}
 .funcard h4{margin:0 0 5px;font-size:16px}
 .funcard p{margin:0 0 9px}
 .funcard .funmeta{color:var(--muted);font-weight:600;font-size:13.5px}
@@ -301,8 +327,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
   .turnbox>div:first-child{flex:1 1 auto}
   .turnbtns{flex:none}
   .turnbtns button{width:auto;padding-left:22px;padding-right:22px}
-  .composer .row{grid-template-columns:1fr 1fr 1fr}
-  .composer .row label:first-child{grid-column:auto}
+  .composer .row{grid-template-columns:1fr 1fr}
   .contract button{width:auto;padding-left:20px;padding-right:20px}
   #dlRules{width:auto;padding-left:20px;padding-right:20px}
   .sheet-summary .val{font-size:26px}
@@ -499,24 +524,25 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
             <div class="who" id="turnWho">—</div>
             <div class="sub" id="turnSub">—</div>
           </div>
-          <span class="ap" id="apBox">Actions: 2</span>
+          <span class="ap" id="apBox">2 actions left</span>
           <div class="turnbtns">
-            <button class="primary" id="endBtn" type="button">End turn</button>
+            <button id="endBtn" type="button">End turn</button>
           </div>
         </div>
         <div id="gateBox" aria-live="polite"></div>
-        <div class="campaignbox" id="campaignBox"></div>
-        <div class="factionstrip" id="factionStrip" aria-label="Faction standing"></div>
-        <div class="quest" id="questBox"></div>
-        <div id="gmBox" aria-live="polite"></div>
         <div id="actionBox" aria-live="polite"></div>
-        <div id="funBox" aria-live="polite"></div>
+        <div id="gmBox" aria-live="polite"></div>
 
-        <h4 class="sec">Try anything — the Wealth Master adjudicates</h4>
-        <div class="composer">
-          <textarea id="freeText" maxlength="180" aria-label="Describe your move">Pitch an investor on a budgeting app for freelancers</textarea>
-          <div class="row">
-            <label>Stake / amount sought
+        <section class="play-step" aria-label="Do a deal">
+          <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h3>Do a deal</h3><span class="cost-pill">Uses 1 action</span></div>
+          <p class="step-intro">Tap a ready-made move, or write your own below. Then roll the dice — roll high enough and it works, miss and it fails or costs you. Travelling on the map first is free.</p>
+          <h4 class="sec" id="suggestHead">Ready-made moves here</h4>
+          <div class="suggest" id="suggestBox"></div>
+          <div class="composer" id="composerBox">
+            <label>Your move — edit it, or write anything you can imagine
+              <textarea id="freeText" maxlength="180">Pitch an investor on a budgeting app for freelancers</textarea>
+            </label>
+            <label>How big? Money at stake
               <select id="stakeSel">
                 <option value="500">$500 · small</option>
                 <option value="2000">$2,000</option>
@@ -525,45 +551,75 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
                 <option value="30000">$30,000 · huge</option>
               </select>
             </label>
-            <label>Approach
-              <select id="approachSel">
-                <option value="auto" selected>Auto (GM picks)</option>
-                <option value="neg">Negotiation</option>
-                <option value="ana">Analysis</option>
-                <option value="hus">Hustle</option>
-                <option value="cre">Credit</option>
-                <option value="rep">Reputation</option>
-              </select>
-            </label>
-            <label>Risk
-              <select id="riskSel">
-                <option value="cautious">Cautious · easier, smaller</option>
-                <option value="balanced" selected>Balanced</option>
-                <option value="bold">Bold · harder, bigger</option>
-                <option value="allin">All-in · hardest, huge</option>
-              </select>
-            </label>
+            <details class="fine-tune" id="fineTune">
+              <summary id="fineTuneSummary">Fine-tune skill &amp; risk (optional)</summary>
+              <div class="row">
+                <label>Skill used
+                  <select id="approachSel">
+                    <option value="auto" selected>Auto — app picks</option>
+                    <option value="neg">Negotiation</option>
+                    <option value="ana">Analysis</option>
+                    <option value="hus">Hustle</option>
+                    <option value="cre">Credit</option>
+                    <option value="rep">Reputation</option>
+                  </select>
+                </label>
+                <label>Risk level
+                  <select id="riskSel">
+                    <option value="cautious">Cautious · easier, smaller</option>
+                    <option value="balanced" selected>Balanced</option>
+                    <option value="bold">Bold · harder, bigger</option>
+                    <option value="allin">All-in · hardest, huge</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+            <div class="preview" id="previewBox"></div>
+            <div class="rollrow">
+              <button class="amber" id="rollBtn" type="button">Roll the dice — use 1 action</button>
+            </div>
+            <details class="more-ideas">
+              <summary>More move ideas</summary>
+              <div class="chips" id="chipBox" aria-label="Example moves"></div>
+            </details>
           </div>
-          <div class="preview" id="previewBox"></div>
-          <div class="rollrow">
-            <button class="amber" id="rollBtn" type="button">Ask the Wealth Master · roll d20</button>
+        </section>
+
+        <section class="play-step" aria-label="Play with the table">
+          <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h3>Play with the table</h3><span class="cost-pill">Uses 1 action to start</span></div>
+          <p class="step-intro">Bid against everyone for a hot deal, pitch an idea and ask rivals to invest, or team up with an ally. One auction and one pitch battle each month — open one to see the details.</p>
+          <div id="funBox" aria-live="polite"></div>
+        </section>
+
+        <section class="play-step" aria-label="Free moves">
+          <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h3>Free moves</h3><span class="cost-pill free">Don’t use an action</span></div>
+          <p class="step-intro">Any time on your turn: travel by tapping a district on the map, borrow or repay at the bank, or trade shares.</p>
+          <div class="free-grid">
+            <div class="bankrow">
+              <button type="button" id="loanBtn">Borrow $5,000</button>
+              <button type="button" id="repayBtn">Repay $5,000</button>
+            </div>
+            <button type="button" id="marketBtn">Trade shares — open Market</button>
           </div>
-          <div class="chips" id="chipBox" aria-label="Example moves"></div>
-        </div>
+          <p class="note" id="bankNote"></p>
+        </section>
 
-        <h4 class="sec" id="suggestHead">Moves in this district</h4>
-        <div class="suggest" id="suggestBox"></div>
-        <p class="note">Suggested moves fill the composer — edit them into anything you can imagine before rolling. Trading, borrowing and repaying are free actions on your turn.</p>
+        <details class="context-box" id="monthContext">
+          <summary>This month &amp; your goals<small id="monthSummary">Event, chapter goal, side goal and groups</small></summary>
+          <div class="context-body">
+            <div class="campaignbox" id="campaignBox"></div>
+            <div class="quest" id="questBox"></div>
+            <p class="note">Groups in the city (factions): a <b>+</b> means they like you and your related rolls get easier; a <b>−</b> means harder. Tap a group for its contract.</p>
+            <div class="factionstrip" id="factionStrip" aria-label="Faction standing"></div>
+          </div>
+        </details>
 
-        <h4 class="sec">Bank</h4>
-        <div class="bankrow">
-          <button type="button" id="loanBtn">Borrow $5,000</button>
-          <button type="button" id="repayBtn">Repay $5,000</button>
-        </div>
-        <p class="note" id="bankNote"></p>
-
-        <h4 class="sec">Campaign log</h4>
-        <ul class="log" id="log"></ul>
+        <details class="context-box" id="logDetails">
+          <summary id="logSummary">Earlier events</summary>
+          <div class="context-body">
+            <ul class="log" id="log"></ul>
+          </div>
+        </details>
       </section>
 
       <section class="panel" id="panel-world" role="tabpanel" hidden>
@@ -584,7 +640,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       <section class="panel" id="panel-market" role="tabpanel" hidden>
         <h4 class="sec">Stock market — prices move every month</h4>
         <div id="marketBox"></div>
-        <p class="note">Dividends count as passive income. Shorting profits when a price falls but the shares you owe are a liability on your balance sheet until you cover. Each trade costs a $5 commission — waived if The Docks know you (standing +2 or better).</p>
+        <p class="note">Dividends count as passive income. Shorting profits when a price falls but the shares you owe are a liability on your balance sheet until you cover. Each trade costs a $5 commission — waived if The Market Traders know you (standing +2 or better).</p>
       </section>
 
       <section class="panel" id="panel-sheets" role="tabpanel" hidden>
@@ -730,7 +786,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
           <table>
             <tr><th>Ticker</th><th>Company</th><th>Character</th></tr>
             <tr><td>TECH</td><td>NovaTech</td><td>High growth, low dividend, wild swings</td></tr>
-            <tr><td>BANK</td><td>NorthBank</td><td>Steady, highest dividend yield</td></tr>
+            <tr><td>BANK</td><td>The Bank</td><td>Steady, highest dividend yield</td></tr>
             <tr><td>NRGY</td><td>Solara Energy</td><td>Mid dividend, headline-sensitive</td></tr>
             <tr><td>HLTH</td><td>MedCore Health</td><td>Defensive, moderate dividend</td></tr>
           </table>
@@ -785,15 +841,15 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
           <p>Five factions run this city. Each owns a kind of move, an NPC who speaks for it, and a home district. Your <b>standing</b> with each runs from −3 to +3 and is tracked per player — your trusted faction may hold a grudge against another player.</p>
           <table>
             <tr><th>Faction</th><th>Owns</th><th>Perk at +2 / +3</th></tr>
-            <tr><td>NorthBank</td><td>Credit, mortgages, insurance</td><td>Borrow payments −$25 / −$50 a month; cheaper credit moves</td></tr>
-            <tr><td>Landlords' Circle</td><td>Off-market property deals and sales</td><td>Deals shown first / syndicate invitation; −2 DC and +10% / +20% rewards on property</td></tr>
-            <tr><td>Founders' Table</td><td>Investor introductions, co-founders, pitches and ventures</td><td>Investor introductions / angel cheque on fair terms; −2 DC and +10% / +20% rewards on founding</td></tr>
-            <tr><td>City Council</td><td>Permits, contracts, zoning, community</td><td>Fast-tracked permits and grant quests / a council contract; −2 DC and +10% / +20% rewards on people moves</td></tr>
-            <tr><td>The Docks</td><td>Fast money, rare goods, rumours, speculation</td><td>An honest rumour and no trade commissions / first refusal on an underpriced asset; −2 DC and +10% / +20% rewards on market moves</td></tr>
+            <tr><td>The Bank</td><td>Credit, mortgages, insurance</td><td>Borrow payments −$25 / −$50 a month; cheaper credit moves</td></tr>
+            <tr><td>The Landlords</td><td>Off-market property deals and sales</td><td>Deals shown first / syndicate invitation; −2 DC and +10% / +20% rewards on property</td></tr>
+            <tr><td>The Startup Founders</td><td>Investor introductions, co-founders, pitches and ventures</td><td>Investor introductions / angel cheque on fair terms; −2 DC and +10% / +20% rewards on founding</td></tr>
+            <tr><td>City Hall</td><td>Permits, contracts, zoning, community</td><td>Fast-tracked permits and grant quests / a City Hall contract; −2 DC and +10% / +20% rewards on people moves</td></tr>
+            <tr><td>The Market Traders</td><td>Fast money, rare goods, rumours, speculation</td><td>An honest rumour and no trade commissions / first refusal on an underpriced asset; −2 DC and +10% / +20% rewards on market moves</td></tr>
           </table>
           <ul>
             <li><b>Earning favour:</b> succeed at a faction's kind of move (+1), push through a partial success with them (+1), or complete their contract (+1). Trust takes time — standing caps at +3.</li>
-            <li><b>Earning grudges:</b> critical failures (−1), shady schemes (City Council −2, though The Docks approve +1), abandoning a contract (−1), crossing a faction's red line (−2), and campaign decisions that cross them.</li>
+            <li><b>Earning grudges:</b> critical failures (−1), shady schemes (City Hall −2, though The Market Traders approve +1), abandoning a contract (−1), crossing a faction's red line (−2), and campaign decisions that cross them.</li>
             <li><b>Tiers:</b> Cut off (−3: +2 DC, no contracts) · Suspect (−2: +2 DC, no contracts; −1: +1 DC) · Stranger (0) · Known (+1: −1 DC; +2: −2 DC, +10% rewards) · Trusted (+3: −2 DC, +20% rewards, best terms).</li>
             <li><b>Contracts</b> are faction quests: accept one at a time in the World tab, meet its objective any time before the campaign ends, and collect cash, a campaign point and +1 standing. Each faction's contract can be completed once per player per campaign.</li>
           </ul>
@@ -806,7 +862,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
             <li><b>Hot-deal auction (once a month, 1 action to start).</b> The Wealth Master reveals an off-market deal — its equity value, monthly cash flow and reserve price. Everyone who can meet the reserve bids in turn, +$500 at a time, bluffing encouraged. Pass and you are out. The winner pays their bid in cash and books the asset (with any loan attached); overpay and your net worth feels it, steal it below equity and you profit on the spot. You may also <b>auction your own best asset</b> to the table once a month instead — live trading, seller keeps the winning bid.</li>
             <li><b>Pitch battle (once a month, 1 action to start).</b> Name your idea, take the 60-second timer (or skip it), and roll Hustle/Reputation to set the room's temperature: Rough, Shaky, Solid or Electric. Then every rival decides in turn: invest $1,000, invest $2,500, or pass. Money raised becomes your cash and a venture asset, with an investor note as the string attached; investors book a pitch-stake asset paying monthly. A pitch nobody funds still earns XP — and sometimes a contact.</li>
             <li><b>Secret goals.</b> Everyone is dealt a hidden goal at the start — win an auction, raise $5,000 pitching, hold 40 shares, reach +3 with a faction, and so on. Tap Reveal on your turn to peek (pass-and-play honour system: hide it before handing the device over). Completing it pays $1,000, a campaign point, a title that joins your collection (§16), and a public reveal in the log. Unfinished goals are revealed in the epilogue.</li>
-            <li><b>Alliances &amp; syndicates.</b> Propose an alliance to another player; they accept or decline (bots judge your net worth). Allies give each other +1 on every roll, are likelier to fund your pitch, and hesitate to outbid you. Once a month, allied players can <b>syndicate-buy</b>: $2,500 each (1 action for the proposer) books half a leveraged duplex on each sheet (value $7,000, loan $4,500, +$140/mo each). Bots may offer you a syndicate — you accept or decline before any money moves. Or <b>betray</b> an ally (1 action): pocket 20% of their cash, capped at $1,000, lose Reputation and standing with Founders' Table and City Council, and never ally with them again; bots rarely do this to you. The app shows the exact amounts and asks you to confirm before either happens. The table will remember.</li>
+            <li><b>Alliances &amp; syndicates.</b> Propose an alliance to another player; they accept or decline (bots judge your net worth). Allies give each other +1 on every roll, are likelier to fund your pitch, and hesitate to outbid you. Once a month, allied players can <b>syndicate-buy</b>: $2,500 each (1 action for the proposer) books half a leveraged duplex on each sheet (value $7,000, loan $4,500, +$140/mo each). Bots may offer you a syndicate — you accept or decline before any money moves. Or <b>betray</b> an ally (1 action): pocket 20% of their cash, capped at $1,000, lose Reputation and standing with The Startup Founders and City Hall, and never ally with them again; bots rarely do this to you. The app shows the exact amounts and asks you to confirm before either happens. The table will remember.</li>
           </ul>
           <p>The lesson: <b>price discovery, persuasion and trust are financial skills too</b> — auctions teach valuation under pressure, pitches teach raising capital, and alliances teach that partners are assets until they are liabilities.</p>
         </details>
@@ -827,7 +883,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       </section>
     </aside>
   </main>
-  <footer>Prototype v0.5 — Wealth Master edition: 6-month Season by default (chapters compressed, epilogue included), three four-chapter campaigns, five factions (NorthBank, Landlords' Circle, Founders' Table, City Council, The Docks) with standing and contracts, hot-deal auctions and live asset trading, 60-second pitch battles, secret goals, alliances, syndicate buys and betrayals (bots offer and rarely betray), district banner with shortcuts, light Blueprint Map board, twenty titles &amp; achievements to collect, character sheets and free-form d20 adjudication, anchored to the balance sheet. Numbers are simplified for teaching, not financial advice.</footer>
+  <footer>Prototype v0.5 — Wealth Master edition: 6-month Season by default (chapters compressed, epilogue included), three four-chapter campaigns, five factions (The Bank, The Landlords, The Startup Founders, City Hall, The Market Traders) with standing and contracts, hot-deal auctions and live asset trading, 60-second pitch battles, secret goals, alliances, syndicate buys and betrayals (bots offer and rarely betray), district banner with shortcuts, light Blueprint Map board, twenty titles &amp; achievements to collect, character sheets and free-form d20 adjudication, anchored to the balance sheet. Numbers are simplified for teaching, not financial advice.</footer>
 </div>
 
 <script>
@@ -861,7 +917,7 @@ var DISTRICTS = [
  {id:"exchange",name:"The Exchange",sym:"↗",attr:"ana",row:1,col:2,sub:"Stocks, shorts & research",suggest:[
    ["Research NovaTech and trade its earnings swing",5000,"bold"],
    ["Short Solara Energy before its guidance update",5000,"bold"],
-   ["Build a dividend portfolio in NorthBank shares",5000,"cautious"]]},
+   ["Build a dividend portfolio in The Bank shares",5000,"cautious"]]},
  {id:"startup",name:"Startup Hub",sym:"▲",attr:"hus",row:1,col:3,sub:"Found, pitch, launch",suggest:[
    ["Pitch an investor on a budgeting app for freelancers",5000,"balanced"],
    ["Launch a tutoring service for exam season",2000,"balanced"],
@@ -900,7 +956,7 @@ var DISTRICT_GUIDE = {
 };
 var TICKERS = {
   TECH:{name:"NovaTech",price:142,div:0.18,vol:1.6},
-  BANK:{name:"NorthBank",price:68,div:0.42,vol:0.7},
+  BANK:{name:"The Bank",price:68,div:0.42,vol:0.7},
   NRGY:{name:"Solara Energy",price:54,div:0.35,vol:1.1},
   HLTH:{name:"MedCore Health",price:96,div:0.28,vol:0.8}
 };
@@ -930,115 +986,115 @@ var CAMPAIGNS = [
 
 /* Factions (rules v0.3): standing -3..+3 per player. cats = move categories they own. */
 var FACTIONS = [
- {id:"northbank",name:"NorthBank",npc:"Priya, loan officer",districtId:"bank",district:"Bank Row",color:"#2f7fd0",
+ {id:"thebank",name:"The Bank",npc:"Priya, loan officer",districtId:"bank",district:"Bank Row",color:"#2f7fd0",
   cats:["loan"],desc:"The lender. Agenda: lend safely and be repaid. On-time payments and a cash buffer earn trust; defaults are remembered.",
   perk:"At +2 borrow payments −$25/mo; at +3 −$50/mo and cheaper credit moves. Standing +1 cuts credit DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
   redline:"Defaulting or maxing a credit card (−2 standing).",
   contract:{name:"Trusted Borrower",desc:"Hold at least $8,000 in cash — a buffer Priya can see.",reward:600,check:function(p){return p.cash>=8000;}}},
- {id:"landlords",name:"Landlords' Circle",npc:"Old Tomas, who owns half the rental streets",districtId:"suburbs",district:"The Suburbs",color:"#0c9a68",
+ {id:"landlords",name:"The Landlords",npc:"Old Tomas, who owns half the rental streets",districtId:"suburbs",district:"The Suburbs",color:"#0c9a68",
   cats:["property","sell"],desc:"The property insiders. Agenda: steady rents, rising values, no drama on their streets. Fair dealing opens off-market doors.",
   perk:"At +2 off-market deals come to you first; at +3 a syndicate invitation. Standing +1 cuts property and sale DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
   redline:"Flipping to a slumlord or forcing tenants out (−2 standing).",
   contract:{name:"Good Landlord",desc:"Own a property while passive income reaches $250/mo — steady rent, no drama.",reward:800,check:function(p){return p.assets.some(function(a){return a.kind==="property";}) && passive(p)>=250;}}},
- {id:"founders",name:"Founders' Table",npc:"June, a founder who sold once and now funds others",districtId:"startup",district:"Startup Hub",color:"#e9a821",
+ {id:"founders",name:"The Startup Founders",npc:"June, a founder who sold once and now funds others",districtId:"startup",district:"Startup Hub",color:"#e9a821",
   cats:["pitch","venture"],desc:"The builders. Agenda: back people who build real businesses and share the upside fairly.",
   perk:"At +2 investor introductions; at +3 a co-founder or angel cheque on fair terms. Standing +1 cuts pitch and venture DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
   redline:"Breaking a partnership promise or taking money and going quiet (−2 standing).",
   contract:{name:"Fair Founder",desc:"Own a venture or content asset paying at least $150/mo — proof the business is real.",reward:800,check:function(p){return p.assets.some(function(a){return (a.kind==="venture"||a.kind==="content") && a.cashflow>=150;});}}},
- {id:"council",name:"City Council",npc:"Councillor Ade, who funds what photographs well",districtId:"square",district:"Market Square",color:"#e85d4f",
+ {id:"council",name:"City Hall",npc:"Councillor Ade, who funds what photographs well",districtId:"square",district:"Market Square",color:"#e85d4f",
   cats:["content","partner","learn","negotiate"],desc:"The permit and the purse. Agenda: a city that works, visibly, before the next election. Community work and shared Joy earn grants.",
-  perk:"At +2 permits are fast-tracked and grant quests open; at +3 a council contract. Standing +1 cuts content, partnership, learning and negotiation DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
+  perk:"At +2 permits are fast-tracked and grant quests open; at +3 a City Hall contract. Standing +1 cuts content, partnership, learning and negotiation DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
   redline:"Speculation that visibly hurts locals (−2 standing).",
   contract:{name:"Citizen",desc:"Gather 2 contacts through community work — people Ade can point to.",reward:700,check:function(p){return p.contacts.length>=2;}}},
- {id:"docks",name:"The Docks",npc:"Sal, who knows every price before the Exchange does",districtId:"wilds",district:"The Wilds",color:"#7a5fd0",
+ {id:"docks",name:"The Market Traders",npc:"Sal, who knows every price before the Exchange does",districtId:"wilds",district:"The Wilds",color:"#7a5fd0",
   cats:["market","short","gamble","shady"],desc:"Fast money, long memories. Agenda: move goods and rumours; debts settled, questions unasked. Boldness and discretion are respected.",
   perk:"At +2 one honest rumour a month and no trade commissions; at +3 first refusal on an underpriced asset, with a string attached. Standing +1 cuts market, short, gamble and shady DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
-  redline:"Snitching or leaving a Docks debt unpaid (−2 standing, and they collect).",
+  redline:"Snitching or leaving a debt to The Market Traders unpaid (−2 standing, and they collect).",
   contract:{name:"Skin in the Game",desc:"Hold 40 shares across the market — Sal respects money where your mouth is.",reward:700,check:function(p){return totalShares(p)>=40;}}}
 ];
 /* Story campaigns (rules v0.3): 4 chapters + a remembered decision at each chapter start. */
 var STORY_CAMPAIGNS = [
  {id:"crash",name:"Survive the Crash",tagline:"Markets are euphoric, credit is easy, and a quiet analyst says it cannot last.",
   chapters:[
-   {name:"Easy Money",brief:"Loans are cheap, shares climb, everyone looks clever. NorthBank is offering generous credit — build something real before the music stops.",focus:"NorthBank",favour:"market",punish:"learn",bias:1,
+   {name:"Easy Money",brief:"Loans are cheap, shares climb, everyone looks clever. The Bank is offering generous credit — build something real before the music stops.",focus:"The Bank",favour:"market",punish:"learn",bias:1,
     objective:{desc:"Own a cash-flowing asset or 20 shares when the chapter ends.",reward:600,check:function(p){return p.assets.length>=1||totalShares(p)>=20;}}},
-   {name:"Cracks",brief:"One ticker wobbles, a landlord overextends, and rumours move through The Docks — where Sal is selling “guaranteed” schemes.",focus:"The Docks",favour:"learn",punish:"property",bias:0,
+   {name:"Cracks",brief:"One ticker wobbles, a landlord overextends, and rumours move through The Market Traders — where Sal is selling “guaranteed” schemes.",focus:"The Market Traders",favour:"learn",punish:"property",bias:0,
     objective:{desc:"Hold at least $3,000 in cash when the chapter ends.",reward:700,check:function(p){return p.cash>=3000;}}},
-   {name:"The Crash",brief:"The bubble bursts. Shares fall, credit tightens, jobs wobble, and City Council debates a rescue.",focus:"City Council",favour:"content",punish:"market",bias:-1,
+   {name:"The Crash",brief:"The bubble bursts. Shares fall, credit tightens, jobs wobble, and City Hall debates a rescue.",focus:"City Hall",favour:"content",punish:"market",bias:-1,
     objective:{desc:"Hold at least $4,000 in cash, or reach $200/mo passive income, when the chapter ends.",reward:850,check:function(p){return p.cash>=4000||passive(p)>=200;}}},
-   {name:"The Rebuild",brief:"Cheap assets, scarred rivals, and a chance to buy well. The Landlords' Circle is holding a fire sale.",focus:"Landlords' Circle",favour:"property",punish:"credit",bias:1,
+   {name:"The Rebuild",brief:"Cheap assets, scarred rivals, and a chance to buy well. The Landlords are holding a fire sale.",focus:"The Landlords",favour:"property",punish:"credit",bias:1,
     objective:{desc:"Reach $350/mo passive income by the chapter's end.",reward:1000,check:function(p){return passive(p)>=350;}}}],
   decisions:[
    {title:"Easy Money — pick a stance",desc:"<p>Everyone at the table can feel it: this cannot last, but nobody knows when it ends. How does the city play the bubble?</p>",options:[
-     {label:"Ride the wave",detail:"The Docks +1, City Council −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Bubble fever: market moves −1 DC"}},
-     {label:"Build reserves",detail:"NorthBank +1, The Docks −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,docks:-1},world:{tag:"credit",dc:-1,label:"Reserve building: credit moves −1 DC"}},
-     {label:"Buy real assets early",detail:"Landlords' Circle +1, City Council −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Early buying: property moves −1 DC"}}]},
+     {label:"Ride the wave",detail:"The Market Traders +1, City Hall −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Bubble fever: market moves −1 DC"}},
+     {label:"Build reserves",detail:"The Bank +1, The Market Traders −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,docks:-1},world:{tag:"credit",dc:-1,label:"Reserve building: credit moves −1 DC"}},
+     {label:"Buy real assets early",detail:"The Landlords +1, City Hall −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Early buying: property moves −1 DC"}}]},
    {title:"Cracks — what do you trust?",desc:"<p>The first cracks are showing. Rumours are cheap, buffers are not. What does the city do with the warning?</p>",options:[
-     {label:"Investigate the rumours",detail:"City Council +1, The Docks −1. Learning moves −1 DC until the next decision.",deltas:{council:1,docks:-1},world:{tag:"learn",dc:-1,label:"Due diligence: learning moves −1 DC"}},
-     {label:"Buy the dip early",detail:"The Docks +1, NorthBank −1. Market moves −1 DC until the next decision.",deltas:{docks:1,northbank:-1},world:{tag:"market",dc:-1,label:"Dip buying: market moves −1 DC"}},
-     {label:"Hoard cash",detail:"NorthBank +1, Founders' Table −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Cash is king: credit moves −1 DC"}}]},
+     {label:"Investigate the rumours",detail:"City Hall +1, The Market Traders −1. Learning moves −1 DC until the next decision.",deltas:{council:1,docks:-1},world:{tag:"learn",dc:-1,label:"Due diligence: learning moves −1 DC"}},
+     {label:"Buy the dip early",detail:"The Market Traders +1, The Bank −1. Market moves −1 DC until the next decision.",deltas:{docks:1,thebank:-1},world:{tag:"market",dc:-1,label:"Dip buying: market moves −1 DC"}},
+     {label:"Hoard cash",detail:"The Bank +1, The Startup Founders −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Cash is king: credit moves −1 DC"}}]},
    {title:"The Crash — who gets saved?",desc:"<p>The crash is here. The city can save one group first, and everyone will remember who it chose.</p>",options:[
-     {label:"Bail out NorthBank",detail:"NorthBank +1, City Council −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,council:-1},world:{tag:"credit",dc:-1,label:"Bank bailout: credit moves −1 DC"}},
-     {label:"Protect the tenants",detail:"City Council +1, Landlords' Circle −1. Property moves +1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"property",dc:1,label:"Tenant protections: property moves +1 DC"}},
-     {label:"Short the panic",detail:"The Docks +1, NorthBank −1. Market moves −1 DC until the next decision.",deltas:{docks:1,northbank:-1},world:{tag:"market",dc:-1,label:"Panic trading: market moves −1 DC"}}]},
+     {label:"Bail out The Bank",detail:"The Bank +1, City Hall −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,council:-1},world:{tag:"credit",dc:-1,label:"Bank bailout: credit moves −1 DC"}},
+     {label:"Protect the tenants",detail:"City Hall +1, The Landlords −1. Property moves +1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"property",dc:1,label:"Tenant protections: property moves +1 DC"}},
+     {label:"Short the panic",detail:"The Market Traders +1, The Bank −1. Market moves −1 DC until the next decision.",deltas:{docks:1,thebank:-1},world:{tag:"market",dc:-1,label:"Panic trading: market moves −1 DC"}}]},
    {title:"The Rebuild — rebuild what?",desc:"<p>The worst is over. Cheap assets, chastened banks, and a city deciding what to become next.</p>",options:[
-     {label:"Rebuild housing",detail:"Landlords' Circle +1, The Docks −1. Property moves −1 DC for the rest of the campaign.",deltas:{landlords:1,docks:-1},world:{tag:"property",dc:-1,label:"Housing rebuild: property moves −1 DC"}},
-     {label:"Fund new founders",detail:"Founders' Table +1, NorthBank −1. Venture moves −1 DC for the rest of the campaign.",deltas:{founders:1,northbank:-1},world:{tag:"venture",dc:-1,label:"Founder fund: venture moves −1 DC"}},
-     {label:"Regulate speculation",detail:"City Council +1, The Docks −1. Market moves +1 DC for the rest of the campaign.",deltas:{council:1,docks:-1},world:{tag:"market",dc:1,label:"New regulation: market moves +1 DC"}}]}]},
+     {label:"Rebuild housing",detail:"The Landlords +1, The Market Traders −1. Property moves −1 DC for the rest of the campaign.",deltas:{landlords:1,docks:-1},world:{tag:"property",dc:-1,label:"Housing rebuild: property moves −1 DC"}},
+     {label:"Fund new founders",detail:"The Startup Founders +1, The Bank −1. Venture moves −1 DC for the rest of the campaign.",deltas:{founders:1,thebank:-1},world:{tag:"venture",dc:-1,label:"Founder fund: venture moves −1 DC"}},
+     {label:"Regulate speculation",detail:"City Hall +1, The Market Traders −1. Market moves +1 DC for the rest of the campaign.",deltas:{council:1,docks:-1},world:{tag:"market",dc:1,label:"New regulation: market moves +1 DC"}}]}]},
  {id:"startup",name:"The Startup Saga",tagline:"The Startup Hub is hiring, pitching and failing in public.",
   chapters:[
-   {name:"Demo Day",brief:"Pitch, find co-founders, and turn an idea into proof. The Founders' Table is watching who shares credit.",focus:"Founders' Table",favour:"venture",punish:"credit",bias:0,
+   {name:"Demo Day",brief:"Pitch, find co-founders, and turn an idea into proof. The Startup Founders are watching who shares credit.",focus:"The Startup Founders",favour:"venture",punish:"credit",bias:0,
     objective:{desc:"Own a venture/content asset or gather 1 contact when the chapter ends.",reward:600,check:function(p){return p.assets.some(function(a){return a.kind==="venture"||a.kind==="content";})||p.contacts.length>=1;}}},
-   {name:"First Customers",brief:"Revenue or pivot. Strangers paying you is the only applause that counts.",focus:"City Council",favour:"content",punish:"credit",bias:0,
+   {name:"First Customers",brief:"Revenue or pivot. Strangers paying you is the only applause that counts.",focus:"City Hall",favour:"content",punish:"credit",bias:0,
     objective:{desc:"Reach $150/mo passive income or gather 2 contacts when the chapter ends.",reward:700,check:function(p){return passive(p)>=150||p.contacts.length>=2;}}},
-   {name:"The Term Sheet",brief:"Investors offer money with strings attached, and the Founders' Table judges what you sign.",focus:"Founders' Table",favour:"venture",punish:"content",bias:0,
+   {name:"The Term Sheet",brief:"Investors offer money with strings attached, and the Startup Founders judge what you sign.",focus:"The Startup Founders",favour:"venture",punish:"content",bias:0,
     objective:{desc:"Own a venture/content asset paying at least $150/mo, or reach level 2, when the chapter ends.",reward:850,check:function(p){return p.assets.some(function(a){return (a.kind==="venture"||a.kind==="content") && a.cashflow>=150;})||p.level>=2;}}},
-   {name:"Exit or Endure",brief:"Sell, list, or run it for passive income. A business that pays monthly beats a valuation that pays never.",focus:"The Docks",favour:"market",punish:"venture",bias:1,
+   {name:"Exit or Endure",brief:"Sell, list, or run it for passive income. A business that pays monthly beats a valuation that pays never.",focus:"The Market Traders",favour:"market",punish:"venture",bias:1,
     objective:{desc:"Reach $450/mo passive income by the chapter's end.",reward:1000,check:function(p){return passive(p)>=450;}}}],
   decisions:[
    {title:"Demo Day — how do you start?",desc:"<p>Every founder story begins with a constraint. Pick the city's founding myth.</p>",options:[
-     {label:"Bootstrap it",detail:"Founders' Table +1, NorthBank −1. Learning moves −1 DC until the next decision.",deltas:{founders:1,northbank:-1},world:{tag:"learn",dc:-1,label:"Bootstrapping: learning moves −1 DC"}},
-     {label:"Pitch the Table",detail:"Founders' Table +1, The Docks −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,docks:-1},world:{tag:"venture",dc:-1,label:"Easy money: venture moves −1 DC"}},
-     {label:"Build an audience first",detail:"City Council +1, Founders' Table −1. Content moves −1 DC until the next decision.",deltas:{council:1,founders:-1},world:{tag:"content",dc:-1,label:"Audience first: content moves −1 DC"}}]},
+     {label:"Bootstrap it",detail:"The Startup Founders +1, The Bank −1. Learning moves −1 DC until the next decision.",deltas:{founders:1,thebank:-1},world:{tag:"learn",dc:-1,label:"Bootstrapping: learning moves −1 DC"}},
+     {label:"Pitch the Startup Founders",detail:"The Startup Founders +1, The Market Traders −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,docks:-1},world:{tag:"venture",dc:-1,label:"Easy money: venture moves −1 DC"}},
+     {label:"Build an audience first",detail:"City Hall +1, The Startup Founders −1. Content moves −1 DC until the next decision.",deltas:{council:1,founders:-1},world:{tag:"content",dc:-1,label:"Audience first: content moves −1 DC"}}]},
    {title:"First Customers — survive how?",desc:"<p>Applause does not pay rent. The city chooses how its founders earn their first real revenue.</p>",options:[
-     {label:"Chase paying customers",detail:"Founders' Table +1, City Council −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,council:-1},world:{tag:"venture",dc:-1,label:"Revenue first: venture moves −1 DC"}},
-     {label:"Pivot to content",detail:"City Council +1, Founders' Table −1. Content moves −1 DC until the next decision.",deltas:{council:1,founders:-1},world:{tag:"content",dc:-1,label:"The pivot: content moves −1 DC"}},
-     {label:"Take a bridge loan",detail:"NorthBank +1, Founders' Table −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Bridge loans: credit moves −1 DC"}}]},
+     {label:"Chase paying customers",detail:"The Startup Founders +1, City Hall −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,council:-1},world:{tag:"venture",dc:-1,label:"Revenue first: venture moves −1 DC"}},
+     {label:"Pivot to content",detail:"City Hall +1, The Startup Founders −1. Content moves −1 DC until the next decision.",deltas:{council:1,founders:-1},world:{tag:"content",dc:-1,label:"The pivot: content moves −1 DC"}},
+     {label:"Take a bridge loan",detail:"The Bank +1, The Startup Founders −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Bridge loans: credit moves −1 DC"}}]},
    {title:"The Term Sheet — sign what?",desc:"<p>The money is real and so are the strings. What kind of deal does this city respect?</p>",options:[
-     {label:"Accept the strings",detail:"NorthBank +1, Founders' Table −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Signed and funded: credit moves −1 DC"}},
-     {label:"Negotiate fair terms",detail:"Founders' Table +1, NorthBank −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,northbank:-1},world:{tag:"venture",dc:-1,label:"Fair terms: venture moves −1 DC"}},
-     {label:"Sell a stake at The Docks",detail:"The Docks +1, City Council −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Fast money: market moves −1 DC"}}]},
+     {label:"Accept the strings",detail:"The Bank +1, The Startup Founders −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,founders:-1},world:{tag:"credit",dc:-1,label:"Signed and funded: credit moves −1 DC"}},
+     {label:"Negotiate fair terms",detail:"The Startup Founders +1, The Bank −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,thebank:-1},world:{tag:"venture",dc:-1,label:"Fair terms: venture moves −1 DC"}},
+     {label:"Sell a stake to The Market Traders",detail:"The Market Traders +1, City Hall −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Fast money: market moves −1 DC"}}]},
    {title:"Exit or Endure — the endgame",desc:"<p>Offers are on the table. What does this city value more: the exit, or the empire?</p>",options:[
-     {label:"Sell to a giant",detail:"The Docks +1, Founders' Table −1. Market moves −1 DC for the rest of the campaign.",deltas:{docks:1,founders:-1},world:{tag:"market",dc:-1,label:"Acquisition fever: market moves −1 DC"}},
-     {label:"Stay independent",detail:"Founders' Table +1, NorthBank −1. Venture moves −1 DC for the rest of the campaign.",deltas:{founders:1,northbank:-1},world:{tag:"venture",dc:-1,label:"Independence: venture moves −1 DC"}},
-     {label:"Share profits with the team",detail:"City Council +1, The Docks −1. Content & partnership moves −1 DC for the rest of the campaign.",deltas:{council:1,docks:-1},world:{tag:"content",dc:-1,label:"Profit sharing: content moves −1 DC"}}]}]},
- {id:"housing",name:"The Housing Boom",tagline:"A new transit line will revalue half the city — if the Council approves it.",
+     {label:"Sell to a giant",detail:"The Market Traders +1, The Startup Founders −1. Market moves −1 DC for the rest of the campaign.",deltas:{docks:1,founders:-1},world:{tag:"market",dc:-1,label:"Acquisition fever: market moves −1 DC"}},
+     {label:"Stay independent",detail:"The Startup Founders +1, The Bank −1. Venture moves −1 DC for the rest of the campaign.",deltas:{founders:1,thebank:-1},world:{tag:"venture",dc:-1,label:"Independence: venture moves −1 DC"}},
+     {label:"Share profits with the team",detail:"City Hall +1, The Market Traders −1. Content & partnership moves −1 DC for the rest of the campaign.",deltas:{council:1,docks:-1},world:{tag:"content",dc:-1,label:"Profit sharing: content moves −1 DC"}}]}]},
+ {id:"housing",name:"The Housing Boom",tagline:"A new transit line will revalue half the city — if City Hall approves it.",
   chapters:[
-   {name:"Rumours",brief:"Cheap streets and quiet buying. The Landlords' Circle is moving before the signs go up.",focus:"Landlords' Circle",favour:"property",punish:"market",bias:0,
+   {name:"Rumours",brief:"Cheap streets and quiet buying. The Landlords are moving before the signs go up.",focus:"The Landlords",favour:"property",punish:"market",bias:0,
     objective:{desc:"Own a property asset, or hold at least $6,000 in cash for a deposit, when the chapter ends.",reward:600,check:function(p){return p.assets.some(function(a){return a.kind==="property";})||p.cash>=6000;}}},
-   {name:"The Developer Arrives",brief:"Offers, pressure and branching choices. Every street suddenly has a price and a story.",focus:"The Docks",favour:"credit",punish:"learn",bias:1,
+   {name:"The Developer Arrives",brief:"Offers, pressure and branching choices. Every street suddenly has a price and a story.",focus:"The Market Traders",favour:"credit",punish:"learn",bias:1,
     objective:{desc:"Hold at least $5,000 in cash, or own a property asset, when the chapter ends.",reward:700,check:function(p){return p.cash>=5000||p.assets.some(function(a){return a.kind==="property";});}}},
-   {name:"The Vote",brief:"Lobby, organise, or bet. City Council decides whether the transit line — and the boom — is real.",focus:"City Council",favour:"content",punish:"property",bias:0,
+   {name:"The Vote",brief:"Lobby, organise, or bet. City Hall decides whether the transit line — and the boom — is real.",focus:"City Hall",favour:"content",punish:"property",bias:0,
     objective:{desc:"Gather 2 contacts, or reach $250/mo passive income, when the chapter ends.",reward:850,check:function(p){return p.contacts.length>=2||passive(p)>=250;}}},
-   {name:"Aftermath",brief:"Rents, taxes and neighbours all change. Winning by displacing everyone is allowed — and remembered by every faction.",focus:"Landlords' Circle",favour:"property",punish:"credit",bias:1,
+   {name:"Aftermath",brief:"Rents, taxes and neighbours all change. Winning by displacing everyone is allowed — and remembered by every faction.",focus:"The Landlords",favour:"property",punish:"credit",bias:1,
     objective:{desc:"Reach $450/mo passive income by the chapter's end.",reward:1000,check:function(p){return passive(p)>=450;}}}],
   decisions:[
    {title:"Rumours — buy, wait, or organise?",desc:"<p>The transit rumour is spreading street by street. The city's first move sets the tone for the whole boom.</p>",options:[
-     {label:"Buy early and often",detail:"Landlords' Circle +1, City Council −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Quiet buying: property moves −1 DC"}},
-     {label:"Wait and save",detail:"NorthBank +1, Landlords' Circle −1. Credit moves −1 DC until the next decision.",deltas:{northbank:1,landlords:-1},world:{tag:"credit",dc:-1,label:"Patient capital: credit moves −1 DC"}},
-     {label:"Organise the tenants",detail:"City Council +1, Landlords' Circle −1. Property moves +1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"property",dc:1,label:"Tenant organising: property moves +1 DC"}}]},
+     {label:"Buy early and often",detail:"The Landlords +1, City Hall −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Quiet buying: property moves −1 DC"}},
+     {label:"Wait and save",detail:"The Bank +1, The Landlords −1. Credit moves −1 DC until the next decision.",deltas:{thebank:1,landlords:-1},world:{tag:"credit",dc:-1,label:"Patient capital: credit moves −1 DC"}},
+     {label:"Organise the tenants",detail:"City Hall +1, The Landlords −1. Property moves +1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"property",dc:1,label:"Tenant organising: property moves +1 DC"}}]},
    {title:"The Developer Arrives — deal or hold out?",desc:"<p>A developer wants whole streets, and the offers expire Friday. Choose the city's answer.</p>",options:[
-     {label:"Partner with the developer",detail:"Founders' Table +1, City Council −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,council:-1},world:{tag:"venture",dc:-1,label:"Development deal: venture moves −1 DC"}},
-     {label:"Hold out for more",detail:"Landlords' Circle +1, NorthBank −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,northbank:-1},world:{tag:"property",dc:-1,label:"Holding out: property moves −1 DC"}},
-     {label:"Organise the neighbours",detail:"City Council +1, Landlords' Circle −1. Content & partnership moves −1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"content",dc:-1,label:"Neighbourhood organising: content moves −1 DC"}}]},
-   {title:"The Vote — lobby, buy, or speculate?",desc:"<p>The Council vote is days away. Fortunes will be made by whoever read the room correctly.</p>",options:[
-     {label:"Lobby the Council",detail:"City Council +1, The Docks −1. Content & partnership moves −1 DC until the next decision.",deltas:{council:1,docks:-1},world:{tag:"content",dc:-1,label:"Lobbying: content moves −1 DC"}},
-     {label:"Buy near the line",detail:"Landlords' Circle +1, City Council −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Buying the rumour: property moves −1 DC"}},
-     {label:"Speculate through The Docks",detail:"The Docks +1, City Council −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Quiet speculation: market moves −1 DC"}}]},
+     {label:"Partner with the developer",detail:"The Startup Founders +1, City Hall −1. Venture moves −1 DC until the next decision.",deltas:{founders:1,council:-1},world:{tag:"venture",dc:-1,label:"Development deal: venture moves −1 DC"}},
+     {label:"Hold out for more",detail:"The Landlords +1, The Bank −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,thebank:-1},world:{tag:"property",dc:-1,label:"Holding out: property moves −1 DC"}},
+     {label:"Organise the neighbours",detail:"City Hall +1, The Landlords −1. Content & partnership moves −1 DC until the next decision.",deltas:{council:1,landlords:-1},world:{tag:"content",dc:-1,label:"Neighbourhood organising: content moves −1 DC"}}]},
+   {title:"The Vote — lobby, buy, or speculate?",desc:"<p>The City Hall vote is days away. Fortunes will be made by whoever read the room correctly.</p>",options:[
+     {label:"Lobby City Hall",detail:"City Hall +1, The Market Traders −1. Content & partnership moves −1 DC until the next decision.",deltas:{council:1,docks:-1},world:{tag:"content",dc:-1,label:"Lobbying: content moves −1 DC"}},
+     {label:"Buy near the line",detail:"The Landlords +1, City Hall −1. Property moves −1 DC until the next decision.",deltas:{landlords:1,council:-1},world:{tag:"property",dc:-1,label:"Buying the rumour: property moves −1 DC"}},
+     {label:"Speculate through The Market Traders",detail:"The Market Traders +1, City Hall −1. Market moves −1 DC until the next decision.",deltas:{docks:1,council:-1},world:{tag:"market",dc:-1,label:"Quiet speculation: market moves −1 DC"}}]},
    {title:"Aftermath — what kind of landlord?",desc:"<p>The boom is now a rent roll. The city decides what ownership means.</p>",options:[
-     {label:"Raise the rents",detail:"Landlords' Circle +1, City Council −2. Property moves −1 DC for the rest of the campaign.",deltas:{landlords:1,council:-2},world:{tag:"property",dc:-1,label:"Rent hikes: property moves −1 DC"}},
-     {label:"Keep rents fair",detail:"City Council +1, Landlords' Circle −1. Content & partnership moves −1 DC for the rest of the campaign.",deltas:{council:1,landlords:-1},world:{tag:"content",dc:-1,label:"Fair rents: content moves −1 DC"}},
-     {label:"Sell into the boom",detail:"The Docks +1, Landlords' Circle −1. Market moves −1 DC for the rest of the campaign.",deltas:{docks:1,landlords:-1},world:{tag:"market",dc:-1,label:"Exit season: market moves −1 DC"}}]}]}
+     {label:"Raise the rents",detail:"The Landlords +1, City Hall −2. Property moves −1 DC for the rest of the campaign.",deltas:{landlords:1,council:-2},world:{tag:"property",dc:-1,label:"Rent hikes: property moves −1 DC"}},
+     {label:"Keep rents fair",detail:"City Hall +1, The Landlords −1. Content & partnership moves −1 DC for the rest of the campaign.",deltas:{council:1,landlords:-1},world:{tag:"content",dc:-1,label:"Fair rents: content moves −1 DC"}},
+     {label:"Sell into the boom",detail:"The Market Traders +1, The Landlords −1. Market moves −1 DC for the rest of the campaign.",deltas:{docks:1,landlords:-1},world:{tag:"market",dc:-1,label:"Exit season: market moves −1 DC"}}]}]}
 ];
 
 var QUESTS = [
@@ -1431,7 +1487,7 @@ function newGame(){
       cash:pr.cash,assets:[],stocks:stocks,shorts:shorts,
       debts:[JSON.parse(JSON.stringify(pr.debt))],skills:0,joy:0,contacts:[],
       quests:QUESTS.map(function(_,qi){return qi;}),questIdx:0,
-      standing:{northbank:0,landlords:0,founders:0,council:0,docks:0},contract:null,contractsDone:[],campaignPoints:0,
+      standing:{thebank:0,landlords:0,founders:0,council:0,docks:0},contract:null,contractsDone:[],campaignPoints:0,
       allies:[],betrayed:[],secretGoal:0,secretDone:false,title:"",titles:[],achievements:[],proposedAlliance:false,
       stats:{auctionsWon:0,auctionBargains:0,pitchRaised:0,pitchInvested:0,alliances:0,syndicates:0,
              betrayals:0,timesBetrayed:0,crits:0,critFails:0,phoenix:false,afterCritFail:false,
@@ -1457,12 +1513,12 @@ function newGame(){
        narration:"",outcome:"",rollMath:"",d20:20,prices:prices,history:history,change:change,
        campaign:pick(CAMPAIGNS),headline:"",log:[],winner:null,token:1,hook:null,
        story:story,chapter:0,choicesMade:[],worldMod:null,chapterAwarded:{},epilogue:"",
-       auction:null,pitch:null,allianceOffer:null,syndicateOffer:null,confirmFun:null,auctionRound:0,pitchRound:0,secretRevealed:false,
+       auction:null,pitch:null,allianceOffer:null,syndicateOffer:null,confirmFun:null,auctionRound:0,pitchRound:0,secretRevealed:false,funOpen:{},
        funMsg:"",districtNotice:"",nextDeal:makeDeal(),pitchPrompt:pick(PITCH_PROMPTS),pitchTitleDraft:"",proposeSelIdx:"",allyActionSelIdx:""};
   S.pitchTitleDraft = S.pitchPrompt;
   S.headline = S.campaign.name+" — "+S.campaign.desc;
-  S.narration = "Welcome to <b>"+esc(story.name)+"</b>, "+esc(players[0].name)+" the "+ARCHETYPES[players[0].archetype].name+". "+esc(story.tagline)+" Chapter 1: <b>"+esc(story.chapters[0].name)+"</b> — "+esc(story.chapters[0].brief);
-  S.outcome = (maxRounds===6 ? "Season mode: all four chapters compressed into 6 months ("+story.chapters.map(function(c,i){return c.name+" "+chapterRangeLabel(i).toLowerCase();}).join(", ")+"), so the full story arc lands in one sitting. " : "")+"Travel freely, spend 2 actions a month, and turn ideas into assets before expenses turn you into a cautionary tale. One auction and one pitch battle are waiting at the table this month — and your secret goal is dealt.";
+  S.narration = "Welcome to <b>"+esc(story.name)+"</b>. "+esc(story.tagline);
+  S.outcome = "How it works: each month you get <b>2 actions</b>. Pick a move below and roll the dice. You win when your passive income (rent, business profit, dividends) covers your monthly expenses — or hold the highest net worth after month "+maxRounds+".";
   log("New campaign — "+players.map(function(p){return esc(p.name)+" the "+ARCHETYPES[p.archetype].name+" ("+p.profession+")";}).join(", ")+".");
   log("<b>Campaign:</b> "+esc(story.name)+" — Chapter 1: "+esc(story.chapters[0].name)+". Objective: "+esc(story.chapters[0].objective.desc));
   log("<b>Monthly event (drawn in-app):</b> "+esc(S.headline));
@@ -1549,19 +1605,21 @@ function pricingRows(parts,dcSide){
       '<span class="pval '+cls+'">'+val+'</span></div>';
   }).join("");
 }
+var pricingWhyOpen = false;
 function pricingBreakdownHtml(p,plan){
   var afford = plan.cost<=p.cash;
-  var html = '<div class="price-head"><span class="ptitle">GM pricing — '+esc(plan.cat.label)+'</span>'+
-    '<span class="pdc">DC '+plan.dc+'</span></div>'+
-    '<div class="price-sub">Success chance ≈ '+plan.chance+'% · up-front cost '+money(plan.cost)+
-    (afford?"":' · <span class="down">not enough cash ('+money(p.cash)+')</span>')+'</div>'+
+  var html = '<div class="price-head"><span class="ptitle">Roll '+Math.max(1,plan.need)+' or higher to succeed</span>'+
+    '<span class="pdc">≈'+plan.chance+'%</span></div>'+
+    '<div class="price-sub">This counts as: '+esc(plan.cat.label)+' · costs '+money(plan.cost)+' up front'+
+    (afford?"":' · <span class="down">you only hold '+money(p.cash)+' cash</span>')+
+    (plan.faction && factionRewardMult(p,plan.faction)>1 ? ' · '+esc(plan.faction.name)+' favour boosts rewards by '+Math.round((factionRewardMult(p,plan.faction)-1)*100)+'%' : '')+'</div>'+
+    '<details class="why" id="pricingWhy"'+(pricingWhyOpen?" open":"")+'><summary>Why this difficulty? (optional)</summary>'+
     '<div class="price-rows">'+pricingRows(plan.dcParts,true)+'</div>'+
     '<div class="price-total"><span>Difficulty (DC)</span><span class="pval">'+plan.dc+'</span></div>';
   if(plan.rawDc!==plan.dc) html += '<div class="price-note">The parts add up to '+plan.rawDc+', held to the DC '+plan.dc+' limit (difficulty runs 6–22).</div>';
   html += '<div class="price-rows" style="margin-top:6px">'+pricingRows(plan.rollParts,false)+'</div>'+
-    '<div class="price-total"><span>Your roll modifier</span><span class="pval">'+signed(plan.mod)+'</span></div>'+
-    '<div class="price-note">Roll <b>'+Math.max(1,plan.need)+'+</b> on the d20 to succeed'+
-    (plan.faction && factionRewardMult(p,plan.faction)>1 ? ' · '+esc(plan.faction.name)+' favour boosts rewards by '+Math.round((factionRewardMult(p,plan.faction)-1)*100)+'%' : '')+'.</div>';
+    '<div class="price-total"><span>Added to your dice roll</span><span class="pval">'+signed(plan.mod)+'</span></div>'+
+    '<div class="price-note">So the dice themselves need to show <b>'+Math.max(1,plan.need)+'+</b> (out of 20).</div></details>';
   return html;
 }
 function pricingBreakdownText(plan){
@@ -1642,7 +1700,7 @@ function applyBenefit(p,plan,text,scale){
     }
     case "loan": {
       p.cash += stake;
-      var payRate = clamp(0.045 - attrMod(p,"cre")*0.003 - (scale-1)*0.01 - (standingOf(p,"northbank")>=3?0.008:standingOf(p,"northbank")>=2?0.004:0), 0.02, 0.06);
+      var payRate = clamp(0.045 - attrMod(p,"cre")*0.003 - (scale-1)*0.01 - (standingOf(p,"thebank")>=3?0.008:standingOf(p,"thebank")>=2?0.004:0), 0.02, 0.06);
       var payment = Math.round(stake*payRate);
       p.debts.push({name:"Credit facility",amount:stake,payment:payment,rate:0.10});
       return "Approved: <b>"+money(stake)+"</b> in hand, payment "+money(payment)+"/mo. Cheap capital is a weapon — aim it at assets.";
@@ -2322,7 +2380,7 @@ function shortTrade(k,dir){
     log("<b>"+esc(p.name)+"</b> covered 10 "+k+" at "+money(price)+"."); }
   emergencyLoan(p); checkQuests(p); renderAll();
 }
-function borrowPayment(p){ return clamp(250 - attrMod(p,"cre")*15 - (standingOf(p,"northbank")>=3?50:standingOf(p,"northbank")>=2?25:0), 125, 300); }
+function borrowPayment(p){ return clamp(250 - attrMod(p,"cre")*15 - (standingOf(p,"thebank")>=3?50:standingOf(p,"thebank")>=2?25:0), 125, 300); }
 function takeLoan(){
   if(!canActFree()) return;
   var p=cur();
@@ -2526,46 +2584,67 @@ function renderStrip(){
       '<div class="meterlab">Freedom: passive '+money(passive(p))+' / expenses '+money(totalExp(p))+' per month ('+Math.round(freedomPct(p))+'%) · in '+districtOf(p).name+' · '+p.campaignPoints+' campaign pts'+(p.contract?' · contract: '+esc(factionById(p.contract).contract.name):'')+(p.title?' · '+esc(p.title):'')+' · '+(p.achievements?p.achievements.length:0)+'/'+ACHIEVEMENTS.length+' achievements'+(p.allies.length?' · allied with '+p.allies.map(function(ai){return esc(S.players[ai].name);}).join(', '):'')+'</div></div>';
   }).join("");
 }
+/* One plain instruction at the top of the Play panel: what to do right now. */
+function nextStepText(p){
+  if(S.phase==="over") return "The game is over. Start a new campaign above to play again.";
+  if(S.phase==="choice") return "First, pick one option below. Everything else unlocks after that.";
+  if(S.phase==="auction") return "An auction is running — finish the bidding below, then the rest unlocks.";
+  if(S.phase==="pitch") return "A pitch battle is running — finish it below, then the rest unlocks.";
+  if(S.phase==="offer") return S.syndicateOffer
+    ? "Answer the syndicate offer below — no money moves until you accept."
+    : "Answer the alliance offer below, then the rest unlocks.";
+  if(S.phase==="rolling") return "The dice are rolling…";
+  if(p.isBot) return esc(p.name)+" is playing. Watch “What just happened” — your controls unlock on your turn.";
+  if(S.ap>=2) return "You have 2 actions. Pick a move below — most moves use 1 action. Travelling on the map is free.";
+  if(S.ap===1) return "1 action left. Pick one more move, use a free move, or end your turn.";
+  return "No actions left. You can still use free moves, then tap End turn. After everyone has played, payday happens: salary plus passive income, minus expenses.";
+}
 function renderTurn(){
   var p = cur();
-  $("turnWho").textContent = S.phase==="over" ? "Campaign over" : p.name+"'s turn";
+  $("turnWho").textContent = S.phase==="over" ? "Game over" : p.name==="You" ? "Your turn" : p.name+"'s turn";
   $("turnSub").textContent = S.phase==="over" ? "Start a new campaign to play again."
-    : "Month "+S.round+" of "+S.maxRounds+" · Lv "+p.level+" "+ARCHETYPES[p.archetype].name+" · "+p.profession+" · salary "+money(p.salary)+"/mo"+(p.isBot?" · bot is plotting…":"");
-  $("apBox").textContent = "Actions: "+Math.max(0,S.ap)+" / 2";
+    : "Month "+S.round+" of "+S.maxRounds+" · in "+districtOf(p).name+" · cash "+money(p.cash)+(p.isBot?" · bot":"");
+  var apLeft = Math.max(0,Math.min(2,S.ap));
+  $("apBox").innerHTML = '<span class="pipdot'+(apLeft>=1?"":" spent")+'"></span><span class="pipdot'+(apLeft>=2?"":" spent")+'"></span>'+
+    apLeft+(apLeft===1?" action":" actions")+" left";
   $("endBtn").hidden = S.phase==="over" || p.isBot;
   $("endBtn").disabled = !(S.phase==="act");
   $("endBtn").textContent = S.ap<=0 ? "End turn" : "End turn early";
-  var gb = $("gateBox"), gr2 = gateReason();
-  if(gb) gb.innerHTML = gr2 ? '<div class="gate" role="status">'+esc(gr2)+'</div>' : "";
+  $("endBtn").className = S.ap<=0 && S.phase==="act" ? "primary" : "";
+  $("gateBox").innerHTML = '<div class="nextstep" role="status"><b>What to do now:</b> '+nextStepText(p)+'</div>';
   renderCampaignPanel(p);
   var q = currentQuest(p);
-  $("questBox").innerHTML = (q
-    ? "<b>Quest — "+q.name+"</b> · "+q.desc+" Reward "+money(q.reward)+".<br><span style=\"color:var(--muted)\">GM hook: "+esc(S.hook?S.hook.text:"")+"</span>"
-    : "<b>Quest chain complete.</b> Only freedom remains.")
-    + "<br><span style=\"color:var(--muted)\"><b>Titles:</b> "+esc(titlesText(p))+" · <b>Achievements:</b> "+(p.achievements?p.achievements.length:0)+"/"+ACHIEVEMENTS.length+" — full list in the Character tab.</span>";
+  $("questBox").innerHTML = q
+    ? "<b>Side goal — "+esc(q.name)+":</b> "+esc(q.desc)+" Reward "+money(q.reward)+"."+
+      (S.hook?"<br><span style=\"color:var(--muted)\">Idea: "+esc(S.hook.text)+"</span>":"")
+    : "<b>Side goals complete.</b> Only freedom remains — passive income covering your expenses.";
   if(S.winner){
     var ranked = S.players.slice().sort(function(a,b){ return netWorth(b)-netWorth(a) || b.campaignPoints-a.campaignPoints || b.joy-a.joy || (b.achievements?b.achievements.length:0)-(a.achievements?a.achievements.length:0); });
     $("winnerBox").innerHTML = '<div class="winner"><h3>'+esc(S.winner.name)+' wins the campaign</h3><div>'+
       ranked.map(function(x,i){ return (i+1)+". "+esc(x.name)+" — Lv "+x.level+" "+ARCHETYPES[x.archetype].name+", net worth "+money(netWorth(x))+", passive "+money(passive(x))+"/mo, "+x.campaignPoints+" campaign pts, titles: "+esc(titlesText(x))+" ("+(x.achievements?x.achievements.length:0)+"/"+ACHIEVEMENTS.length+" achievements)"; }).join("<br>")+
       '</div><div style="margin-top:9px">'+S.epilogue+'</div></div>';
   } else $("winnerBox").innerHTML = "";
-  $("bankNote").textContent = "Bank loans: $5,000 steps at 10% APR. "+p.name+"'s Credit "+p.attrs.cre+" prices the payment at "+money(borrowPayment(p))+"/mo per $5,000"+(standingOf(p,"northbank")>=2?" (NorthBank favour included)":"")+". Debt payments raise the passive income needed to win — leverage cuts both ways.";
+  $("bankNote").textContent = "Borrowing costs "+money(borrowPayment(p))+"/mo per $5,000"+(standingOf(p,"thebank")>=2?" (The Bank favour included)":"")+" — that payment makes winning harder, so borrow to buy income, not stuff.";
   $("loanBtn").disabled = !canActFree();
   $("repayBtn").disabled = !canActFree() || p.cash<200 || p.debts.length===0;
+  $("marketBtn").disabled = !canActFree();
 }
 function tagLabel(tag){
   return {market:"market",credit:"credit",property:"property",venture:"venture & pitch",content:"content & partnership",learn:"learning & negotiation",none:"nothing"}[tag] || tag;
 }
 function renderCampaignPanel(p){
   var ch = currentChapter();
+  var q = currentQuest(p);
+  $("monthSummary").textContent = "Event: "+S.campaign.name+" · Chapter "+(S.chapter+1)+": "+ch.name+(q?" · Side goal: "+q.name:"");
   $("campaignBox").innerHTML =
-    '<div class="cbtitle">'+esc(S.story.name)+' · Chapter '+(S.chapter+1)+' of '+S.story.chapters.length+': '+esc(ch.name)+' · '+chapterRangeLabel(S.chapter)+' of '+S.maxRounds+'</div>'+
+    '<div><b>This month’s event:</b> '+esc(S.campaign.name)+' — '+esc(S.campaign.desc)+'</div>'+
+    '<div class="eventline"><div class="cbtitle">'+esc(S.story.name)+' · Chapter '+(S.chapter+1)+' of '+S.story.chapters.length+': '+esc(ch.name)+' · '+chapterRangeLabel(S.chapter)+' of '+S.maxRounds+'</div>'+
     '<div class="cbsub">'+esc(ch.brief)+'</div>'+
-    '<div><b>Faction in focus:</b> '+esc(ch.focus)+'.</div>'+'<div><b>Chapter objective:</b> '+esc(ch.objective.desc)+' Reward '+money(ch.objective.reward)+' + 1 campaign point. '+
-    'Favours '+tagLabel(ch.favour)+' (−1 DC)'+(ch.punish!=="none"?', punishes '+tagLabel(ch.punish)+' (+1 DC)':'')+'.'+
-    (S.worldMod?' <b>Decision in force:</b> '+esc(S.worldMod.label)+'.':'')+'</div>'+
-    '<div class="eventline"><b>Monthly event (drawn in-app):</b> '+esc(S.campaign.name)+' — '+esc(S.campaign.desc)+'</div>';
-  $("factionStrip").innerHTML = '<span class="fslabel">'+esc(p.name)+' &amp; the factions</span>' + FACTIONS.map(function(f){
+    '<div><b>Chapter goal:</b> '+esc(ch.objective.desc)+' Reward '+money(ch.objective.reward)+' + 1 campaign point. '+
+    'Helps '+tagLabel(ch.favour)+' moves'+(ch.punish!=="none"?', makes '+tagLabel(ch.punish)+' moves harder':'')+'. '+
+    '<b>Group in focus:</b> '+esc(ch.focus)+'.'+
+    (S.worldMod?' <b>Earlier decision in force:</b> '+esc(S.worldMod.label)+'.':'')+'</div></div>';
+  $("factionStrip").innerHTML = '<span class="fslabel">How each group feels about '+(p.name==="You"?"you":esc(p.name))+'</span>' + FACTIONS.map(function(f){
     var v = standingOf(p,f.id);
     return '<button type="button" class="fchip" data-goto-world="1" style="--fc:'+f.color+'" title="'+esc(f.name)+': '+tierOf(v)+' — tap for contracts">'+esc(f.name)+' <b>'+(v>0?"+":"")+v+' '+tierOf(v)+'</b></button>';
   }).join("");
@@ -2599,7 +2678,7 @@ function renderWorld(){
     var done = p.contractsDone.indexOf(f.id)>=0;
     var active = p.contract===f.id;
     var contractHtml;
-    if(done) contractHtml = '<b>Contract complete:</b> '+esc(f.contract.name)+'. '+esc(f.name)+' remember.';
+    if(done) contractHtml = '<b>Contract complete:</b> '+esc(f.contract.name)+'. '+'They remember.';
     else if(active) contractHtml = '<b>Active contract — '+esc(f.contract.name)+':</b> '+esc(f.contract.desc)+' Reward '+money(f.contract.reward)+', +1 campaign point, +1 standing.'+
       '<br><button type="button" data-abandon="1"'+(canManage?"":" disabled")+'>Abandon contract (−1 standing)</button>';
     else {
@@ -2622,15 +2701,15 @@ function renderWorld(){
   });
 }
 function renderGM(){
-  var html = '<div class="gm"><div class="gmlab">The Wealth Master</div><div class="narration">'+S.narration+'</div>';
+  var html = '<div class="gm"><div class="gmlab">What just happened</div><div class="narration">'+S.narration+'</div>';
   if(S.outcome) html += '<div class="outcome">'+S.outcome+'</div>';
-  if(S.rollMath) html += '<div class="rollmath">'+esc(S.rollMath)+'</div>';
+  if(S.rollMath) html += '<details class="why"><summary>See the dice math (optional)</summary><div class="rollmath">'+esc(S.rollMath)+'</div></details>';
   html += "</div>";
   $("gmBox").innerHTML = html;
   var box = $("actionBox");
   if(S.pending){
     var a = S.pending;
-    var ph = '<div class="action"><h3>'+esc(a.title)+'</h3>'+a.desc;
+    var ph = '<div class="action"><div class="actionlab">Decision needed — pick one</div><h3>'+esc(a.title)+'</h3>'+a.desc;
     a.options.forEach(function(o,i){
       ph += '<button type="button" class="opt" data-opt="'+i+'"'+(cur().isBot?" disabled":"")+'>'+esc(o.label)+(o.detail?"<small>"+esc(o.detail)+"</small>":"")+'</button>';
     });
@@ -2647,23 +2726,29 @@ function updatePreview(){
   var stake = parseInt($("stakeSel").value,10);
   var plan = planFor(p,text,stake,$("riskSel").value,$("approachSel").value);
   $("previewBox").innerHTML = pricingBreakdownHtml(p,plan);
+  var why = $("pricingWhy");
+  if(why) why.addEventListener("toggle",function(){ pricingWhyOpen = why.open; });
+  var skillSel = $("approachSel"), riskSel = $("riskSel");
+  $("fineTuneSummary").textContent = "Fine-tune (optional) — skill: "+
+    skillSel.options[skillSel.selectedIndex].text.replace(" — app picks","")+
+    " · risk: "+riskSel.options[riskSel.selectedIndex].text.split(" ·")[0];
   $("rollBtn").disabled = p.isBot || S.phase!=="act" || S.ap<=0;
-  $("rollBtn").textContent = S.phase==="choice" ? "Locked — pick a stance first"
-    : S.phase==="auction" ? "Locked — auction in progress"
-    : S.phase==="pitch" ? "Locked — pitch battle in progress"
-    : S.phase==="offer" ? (S.syndicateOffer ? "Locked — answer the syndicate offer" : "Locked — answer the alliance offer")
+  $("rollBtn").textContent = S.phase==="choice" ? "Pick an option above first"
+    : S.phase==="auction" ? "Finish the auction first"
+    : S.phase==="pitch" ? "Finish the pitch battle first"
+    : S.phase==="offer" ? "Answer the offer above first"
     : S.phase==="rolling" ? "Rolling…"
-    : p.isBot ? "Bot's turn…"
-    : S.ap<=0 && S.phase==="act" ? "No actions left — end your turn" : "Ask the Wealth Master · roll d20";
+    : p.isBot ? "Wait for your turn"
+    : S.ap<=0 && S.phase==="act" ? "No actions left — end your turn" : "Roll the dice — use 1 action";
 }
 function renderSuggest(){
   var p = cur(), dist = districtOf(p);
-  $("suggestHead").textContent = "Moves in "+dist.name;
+  $("suggestHead").textContent = "Ready-made moves in "+dist.name+" — tap one to load it";
   var items = dist.suggest.slice();
-  if(S.hook) items.push([S.hook.move,S.hook.stake,"balanced","GM hook"]);
+  if(S.hook) items.push([S.hook.move,S.hook.stake,"balanced","Idea from the game"]);
   $("suggestBox").innerHTML = items.map(function(s,i){
     return '<button type="button" data-suggest="'+i+'"'+((p.isBot||S.phase!=="act")?" disabled":"")+'>'+esc(s[0])+
-      '<small>'+(s[3]?s[3]+" · ":"")+money(s[1])+" stake · "+RISKS[s[2]].name+" risk — tap to load, then edit freely</small></button>";
+      '<small>'+(s[3]?s[3]+" · ":"")+money(s[1])+" at stake · "+RISKS[s[2]].name+" risk</small></button>";
   }).join("");
   $("suggestBox").querySelectorAll("[data-suggest]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -2673,7 +2758,7 @@ function renderSuggest(){
       $("riskSel").value = s[2];
       $("approachSel").value = "auto";
       updatePreview();
-      $("freeText").focus();
+      scrollToGameEl($("composerBox"));
     });
   });
 }
@@ -2818,14 +2903,13 @@ function renderSheets(){
 }
 function renderFun(){
   var p = cur();
-  var html = '<div class="funbox"><h3>Table fun — auctions, pitch battles, secrets &amp; alliances</h3>'+
-    '<div class="funsub">One auction and one pitch battle per month. Secret goals are dealt hidden. Allies help your rolls — until someone betrays.'+(gateReason()?' <b>'+esc(gateReason())+'</b>':'')+'</div>';
+  var html = "";
   if(S.funMsg) html += '<div class="funmsg">'+S.funMsg+'</div>';
 
   if(S.auction){
     var a = S.auction, bidder = S.players[a.turnIdx];
     var minBid = a.highBidder>=0 ? a.currentBid+500 : a.deal.reserve;
-    html += '<div class="funcard"><h4>Auction — '+esc(a.deal.name)+'</h4>'+
+    html += '<div class="fun-active"><h4>Now: auction — '+esc(a.deal.name)+'</h4>'+
       '<p>Equity <b>'+money(a.deal.equity)+'</b> · value '+money(a.deal.value)+(a.deal.loan?' · loan '+money(a.deal.loan):'')+
       ' · pays <b>'+money(a.deal.cashflow)+'/mo</b> · reserve '+money(a.deal.reserve)+
       (a.sellerIdx>=0?' · sold by '+esc(S.players[a.sellerIdx].name):'')+'</p>'+
@@ -2840,7 +2924,7 @@ function renderFun(){
     html += '</div>';
   } else if(S.pitch){
     var pt = S.pitch, pitcher = S.players[pt.pitcherIdx];
-    html += '<div class="funcard"><h4>Pitch battle — “'+esc(pt.title)+'”</h4>'+
+    html += '<div class="fun-active"><h4>Now: pitch battle — “'+esc(pt.title)+'”</h4>'+
       '<p>'+esc(pitcher.name)+' pitched a <b>'+pt.quality+'</b> pitch (d20 '+pt.roll+' '+signed(pt.mod)+' = '+pt.total+'). Raised so far: <b>'+money(pt.raised)+'</b>.</p>';
     if(pt.stage==="present"){
       html += '<div class="pitchtimer" id="pitchTimer">'+pt.seconds+'s</div>'+
@@ -2861,14 +2945,14 @@ function renderFun(){
     html += '</div>';
   } else if(S.allianceOffer){
     var offer = S.allianceOffer, from = S.players[offer.from], to = S.players[offer.to];
-    html += '<div class="funcard"><h4>Alliance offer</h4><p>'+esc(from.name)+' proposes an alliance to <b>'+esc(to.name)+'</b>: +1 on each other\'s rolls, syndicate buys, pitch support.'+
+    html += '<div class="fun-active"><h4>Alliance offer — answer needed</h4><p>'+esc(from.name)+' proposes an alliance to <b>'+esc(to.name)+'</b>: +1 on each other\'s rolls, syndicate buys, pitch support.'+
       (to.isBot?' They are deciding…':' Pass the device to '+esc(to.name)+' to answer.')+'</p>';
     if(!to.isBot) html += '<div class="funbtns"><button type="button" class="primary" data-fun="ally-yes">Accept alliance</button>'+
       '<button type="button" data-fun="ally-no">Decline</button></div>';
     html += '</div>';
   } else if(S.syndicateOffer){
     var so = S.syndicateOffer, sFrom = S.players[so.from], sTo = S.players[so.to];
-    html += '<div class="funcard"><h4>Syndicate offer from '+esc(sFrom.name)+'</h4>'+
+    html += '<div class="fun-active"><h4>Syndicate offer from '+esc(sFrom.name)+'</h4>'+
       '<p><b>Terms:</b> you each pay <b>$2,500</b> (your cash '+money(sTo.cash)+' \u2192 '+money(sTo.cash-2500)+'; '+esc(sFrom.name)+' '+money(sFrom.cash)+' \u2192 '+money(sFrom.cash-2500)+'). '+
       'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$140/mo</b> passive income each. '+
       esc(sFrom.name)+' spends the action; declining costs nothing and no money moves.</p>';
@@ -2879,16 +2963,16 @@ function renderFun(){
   } else if(S.confirmFun && !p.isBot && p.allies.indexOf(S.confirmFun.allyIdx)>=0){
     var cAlly = S.players[S.confirmFun.allyIdx];
     if(S.confirmFun.kind==="syndicate"){
-      html += '<div class="funcard"><h4>Syndicate buy with '+esc(cAlly.name)+' — confirm?</h4>'+
+      html += '<div class="fun-active"><h4>Syndicate buy with '+esc(cAlly.name)+' — confirm?</h4>'+
         '<p><b>Terms:</b> you each pay <b>$2,500</b> (your cash '+money(p.cash)+' \u2192 '+money(p.cash-2500)+'; '+esc(cAlly.name)+' '+money(cAlly.cash)+' \u2192 '+money(cAlly.cash-2500)+'). '+
         'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$140/mo</b> passive income each. Costs you 1 action; once a month.</p>'+
         '<div class="funbtns"><button type="button" class="primary" data-fun="confirm-yes">Confirm syndicate buy</button>'+
         '<button type="button" data-fun="confirm-no">Cancel</button></div></div>';
     } else {
       var bAmt = betrayAmount(cAlly);
-      html += '<div class="funcard"><h4>Betray '+esc(cAlly.name)+' — confirm?</h4>'+
+      html += '<div class="fun-active"><h4>Betray '+esc(cAlly.name)+' — confirm?</h4>'+
         '<p><b>Terms:</b> you pocket <b>'+money(bAmt)+'</b> (20% of '+esc(cAlly.name)+'\'s '+money(cAlly.cash)+' cash, capped at $1,000) and they lose the same. '+
-        'The alliance ends for good — you can never ally again. Your Reputation falls '+p.attrs.rep+' \u2192 '+Math.max(3,p.attrs.rep-1)+', Founders\' Table \u22121, City Council \u22121. Costs 1 action.</p>'+
+        'The alliance ends for good — you can never ally again. Your Reputation falls '+p.attrs.rep+' \u2192 '+Math.max(3,p.attrs.rep-1)+', The Startup Founders \u22121, City Hall \u22121. Costs 1 action.</p>'+
         '<div class="funbtns"><button type="button" class="amber" data-fun="confirm-yes">Confirm betrayal · pocket '+money(bAmt)+'</button>'+
         '<button type="button" data-fun="confirm-no">Cancel — stay allied</button></div></div>';
     }
@@ -2912,35 +2996,39 @@ function renderFun(){
     var allyVal = p.allies.indexOf(parseInt(S.allyActionSelIdx,10))>=0 ? S.allyActionSelIdx : (p.allies.length?String(p.allies[0]):"");
     var allyPlayer = allyVal!=="" ? S.players[parseInt(allyVal,10)] : null;
 
-    html += '<div class="fungrid">'+
-      '<div class="funcard"><h4>Hot-deal auction</h4>'+
-        '<p><b>'+esc(deal.name)+'</b> — equity '+money(deal.equity)+', pays '+money(deal.cashflow)+'/mo, reserve '+money(deal.reserve)+'. '+
-        '<span class="funmeta">'+(S.auctionRound===S.round?'Already auctioned this month — a new deal arrives next month.':'Everyone bids in turn; pass and you are out. Starting costs 1 action.')+'</span></p>'+
-        '<div class="funbtns"><button type="button" class="amber" data-fun="auction"'+(canStart&&S.auctionRound!==S.round?"":" disabled")+'>Start auction</button>'+
+    if(!S.funOpen) S.funOpen = {};
+    html +=
+      '<details class="fun-details" data-fun-open="auction"'+(S.funOpen.auction?" open":"")+'><summary>Hot-deal auction<small>'+
+        (S.auctionRound===S.round?'Done this month — a new deal arrives next month':esc(deal.name)+' · pays '+money(deal.cashflow)+'/mo · bidding starts at '+money(deal.reserve))+
+        '</small></summary><div class="funcard">'+
+        '<p><b>'+esc(deal.name)+'</b> — you pay the winning bid for equity worth '+money(deal.equity)+' that pays <b>'+money(deal.cashflow)+'/mo</b>. Bidding starts at '+money(deal.reserve)+' and rises in $500 steps; pass and you are out.</p>'+
+        '<div class="funbtns"><button type="button" class="amber" data-fun="auction"'+(canStart&&S.auctionRound!==S.round?"":" disabled")+'>Start auction · 1 action</button>'+
         '<button type="button" data-fun="auction-mine"'+(canStart&&best&&p.lastAssetAuctionRound!==S.round?"":" disabled")+'>'+
-          (best?'Auction my '+esc(best.name.slice(0,26)):'Auction my asset (none yet)')+'</button></div></div>'+
+          (best?'Auction my '+esc(best.name.slice(0,26)):'Auction my asset (none yet)')+'</button></div></div></details>'+
 
-      '<div class="funcard"><h4>Pitch battle</h4>'+
-        '<p>Name an idea, pitch it in 60 seconds, then rivals invest $1,000 / $2,500 or pass. '+
-        '<span class="funmeta">'+(S.pitchRound===S.round?'Already pitched this month — next battle next month.':'Starting costs 1 action.')+'</span></p>'+
+      '<details class="fun-details" data-fun-open="pitch"'+(S.funOpen.pitch?" open":"")+'><summary>Pitch battle<small>'+
+        (S.pitchRound===S.round?'Done this month — next battle next month':'Pitch an idea in 60 seconds; rivals invest $1,000 / $2,500 or pass')+
+        '</small></summary><div class="funcard">'+
         '<label>Your pitch<input id="pitchTitle" type="text" maxlength="60" value="'+esc(S.pitchTitleDraft||S.pitchPrompt)+'"></label>'+
-        '<div class="funbtns"><button type="button" class="amber" data-fun="pitch"'+(canStart&&S.pitchRound!==S.round?"":" disabled")+'>Start pitch battle</button>'+
-        '<button type="button" data-fun="pitch-prompt">New prompt</button></div></div>'+
+        '<div class="funbtns"><button type="button" class="amber" data-fun="pitch"'+(canStart&&S.pitchRound!==S.round?"":" disabled")+'>Start pitch battle · 1 action</button>'+
+        '<button type="button" data-fun="pitch-prompt">New prompt</button></div></div></details>'+
 
-      '<div class="funcard"><h4>Secret goal &amp; alliances</h4>'+
+      '<details class="fun-details" data-fun-open="secret"'+(S.funOpen.secret?" open":"")+'><summary>Secret goal &amp; teaming up<small>'+
+        (p.secretDone?'Secret goal complete':p.allies.length?'Allied with '+p.allies.map(function(i){return esc(S.players[i].name);}).join(", "):'Your hidden goal, allies, syndicate buys & betrayal')+
+        '</small></summary><div class="funcard">'+
         '<div class="secretbox">'+secretHtml+'</div>'+
         '<p>'+(p.allies.length?'<b>Allies:</b> '+p.allies.map(function(i){return esc(S.players[i].name);}).join(", ")+' (+1 on your rolls).':'No allies yet. Allies give +1 on rolls and unlock syndicate buys.')+'</p>'+
         '<div class="secretbox"><b>Syndicate buy</b> (allies only, once a month): $2,500 each \u2192 half a leveraged duplex each (value $7,000, loan $4,500, +$140/mo). Proposer spends 1 action; bots may offer one to you.<br>'+
-        '<b>Betrayal</b> (allies only, 1 action): pocket 20% of your ally\'s cash, capped at $1,000; alliance ends for good, Reputation \u22121, Founders\' Table \u22121, City Council \u22121. Bots rarely do this. Exact amounts are shown and confirmed before either happens.</div>';
+        '<b>Betrayal</b> (allies only, 1 action): pocket 20% of your ally\'s cash, capped at $1,000; alliance ends for good, Reputation \u22121, The Startup Founders \u22121, City Hall \u22121. Bots rarely do this. Exact amounts are shown and confirmed before either happens.</div>';
     if(!p.isBot){
       if(targets.length && p.allies.length<2){
         html += '<label>Propose alliance to<select id="proposeSel">'+targets.map(function(i){
           return '<option value="'+i+'"'+(String(i)===proposeVal?" selected":"")+'>'+esc(S.players[i].name)+'</option>'; }).join("")+'</select></label>'+
           '<div class="funbtns"><button type="button" class="primary" data-fun="propose"'+(S.phase==="act"?"":" disabled")+'>Propose alliance</button></div>'+
-          (S.phase==="act"?"":'<p class="funmeta" style="margin-top:8px">'+esc(gateReason())+'</p>');
+          (S.phase==="act"?"":'<p class="funmeta" style="margin-top:8px">Unlocks once the step above is done.</p>');
       }
       if(p.allies.length){
-        var synWhy = S.phase!=="act" ? gateReason()
+        var synWhy = S.phase!=="act" ? "Unlocks once the step above is done."
           : S.ap<=0 ? "No actions left this month."
           : p.lastSyndicateRound===S.round || (allyPlayer&&allyPlayer.lastSyndicateRound===S.round) ? "Syndicate already used this month — again next month."
           : p.cash<2500 ? "You need $2,500 cash for a syndicate (you hold "+money(p.cash)+")."
@@ -2955,10 +3043,15 @@ function renderFun(){
         html += '<p class="funmeta" style="margin-top:8px">Syndicate buy and betrayal unlock once you have an ally — propose above, or accept a bot\'s offer when one comes.</p>';
       }
     }
-    html += '</div></div>';
+    html += '</div></details>';
   }
-  html += '</div>';
   $("funBox").innerHTML = html;
+  $("funBox").querySelectorAll("[data-fun-open]").forEach(function(d){
+    d.addEventListener("toggle",function(){
+      if(!S.funOpen) S.funOpen = {};
+      S.funOpen[d.getAttribute("data-fun-open")] = d.open;
+    });
+  });
 
   var pitchInput = $("pitchTitle");
   if(pitchInput) pitchInput.addEventListener("input",function(){ S.pitchTitleDraft = pitchInput.value; });
@@ -3022,6 +3115,7 @@ function renderFun(){
 }
 function renderLog(){
   $("log").innerHTML = S.log.map(function(m){ return "<li>"+m+"</li>"; }).join("");
+  $("logSummary").textContent = "Earlier events ("+S.log.length+")";
 }
 function renderAll(){
   renderBoard(); renderStrip(); renderTurn(); renderGM(); renderFun(); renderSuggest();
@@ -3043,6 +3137,7 @@ $("chipBox").querySelectorAll("[data-example]").forEach(function(btn){
   btn.addEventListener("click",function(){
     $("freeText").value = EXAMPLES[parseInt(btn.getAttribute("data-example"),10)];
     updatePreview();
+    scrollToGameEl($("composerBox"));
   });
 });
 ["freeText","stakeSel","approachSel","riskSel"].forEach(function(id){
@@ -3057,6 +3152,7 @@ $("rollBtn").addEventListener("click",function(){
 $("endBtn").addEventListener("click",endTurn);
 $("loanBtn").addEventListener("click",takeLoan);
 $("repayBtn").addEventListener("click",repayLoan);
+$("marketBtn").addEventListener("click",function(){ switchTab("market"); });
 $("newBtn").addEventListener("click",function(){ if(S) S.token++; newGame(); });
 $("dlRules").addEventListener("click",function(){
   var text = $("rulesContent").innerText;
