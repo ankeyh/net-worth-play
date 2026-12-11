@@ -485,10 +485,10 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       </label>
       <label>Length
         <select id="lenSel">
-          <option value="6" selected>Season · 6 months (freedom = 40% of expenses)</option>
-          <option value="12">Quick · 12 months (freedom = 65%)</option>
-          <option value="20">Standard · 20 months (freedom = 100%)</option>
-          <option value="30">Long · 30 months (freedom = 100%)</option>
+          <option value="6" selected>Season · 6 months (freedom ≈ $1.3k/mo passive)</option>
+          <option value="12">Quick · 12 months (freedom ≈ $2.9k/mo)</option>
+          <option value="20">Standard · 20 months (freedom ≈ $5.2k/mo)</option>
+          <option value="30">Long · 30 months (freedom ≈ $7.6k/mo)</option>
         </select>
       </label>
       <label>&nbsp;<button class="primary" id="newBtn" type="button">New campaign</button></label>
@@ -657,7 +657,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
         <p><b>Players:</b> 2–4 · <b>Ages:</b> 12+ · <b>Time:</b> 30–90 minutes. The default game is a <b>Season of 6 months</b>, with the four campaign chapters compressed so the full story arc lands in one sitting; 12/20/30-month campaigns stretch the same chapters out. This book describes the app as it plays today — Season default, bot syndicates and betrayals, district banners and shortcuts, the light Blueprint Map board, and titles &amp; achievements (§16). A role-playing game of money: the app is the <b>Wealth Master (GM)</b>, the board is a map of districts, and there is no fixed move list. You describe what your character attempts; the GM prices it, sets a difficulty, and rolls. The one anchor that never moves is the <b>balance sheet</b> — every wild idea must land as an asset, a liability, cash, or monthly cash flow.</p>
 
         <details open><summary>1 · Objective — freedom, not bankruptcy</summary>
-          <p>You win at the next <b>month-end payday</b> when your <b>passive income</b> (rent, business profit, dividends, royalties) reaches your <b>freedom target</b>: a share of your <b>total monthly expenses</b> (living costs + taxes + all debt payments) — <b>40%</b> in a 6-month Season, <b>65%</b> in a 12-month Quick game, <b>100%</b> in longer games. Freedom is checked once a month, so turn order never decides it.</p>
+          <p>You win at the next <b>month-end payday</b> when your <b>passive income</b> (rent, business profit, dividends, royalties) reaches your <b>freedom target</b>. The target starts from a <b>freedom line</b> — 40% your own monthly expenses (living costs + taxes + all debt payments) and 60% the city-wide cost of living ($3,300) — scaled by game length: about <b>×0.4</b> in a 6-month Season, <b>×0.85</b> at 12 months, <b>×1.5</b> at 20 and <b>×2.2</b> at 30. The sheet always shows your exact target. Freedom is checked once a month, so turn order never decides it.</p>
           <p>If nobody reaches freedom by the final month, the biggest <b>net-worth growth</b> since the start (net worth = cash + asset values + stock value − all debts − shares owed on shorts) wins, so every profession starts level. The first seat rotates every month. Ties break by campaign points, then lifestyle points, then achievements earned (§16) — so the player who played the loudest game wins the quiet tie.</p>
           <p>Winning is not the only score. <b>Titles and achievements</b> (§16) reward how you played — auction shark, landlord king, comeback kid, betrayer — and are retold in the epilogue whether you win or not.</p>
           <p>The lesson in one line: <b>assets put money in your pocket every month; liabilities take money out.</b> How you get there is entirely up to you — that is the D&amp;D part.</p>
@@ -865,7 +865,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
             <li><b>Hot-deal auction (once a month, 1 action to start).</b> The Wealth Master reveals an off-market deal — its equity value, monthly cash flow and reserve price. Everyone who can meet the reserve bids in turn, +$500 at a time, bluffing encouraged. Pass and you are out. The winner pays their bid in cash and books the asset (with any loan attached); overpay and your net worth feels it, steal it below equity and you profit on the spot. You may also <b>auction your own best asset</b> to the table once a month instead — live trading, seller keeps the winning bid.</li>
             <li><b>Pitch battle (once a month, 1 action to start).</b> Name your idea, take the 60-second timer (or skip it), and roll Hustle/Reputation to set the room's temperature: Rough, Shaky, Solid or Electric. Then every rival decides in turn: invest $1,000, invest $2,500, or pass. Money raised becomes your cash and a venture asset, with an investor note as the string attached; investors book a pitch-stake asset paying monthly. A pitch nobody funds still earns XP — and sometimes a contact.</li>
             <li><b>Secret goals.</b> Everyone is dealt a hidden goal at the start — win an auction, raise $5,000 pitching, hold 40 shares, reach +3 with a faction, and so on. Tap Reveal on your turn to peek (pass-and-play honour system: hide it before handing the device over). Completing it pays $1,000, a campaign point, a title that joins your collection (§16), and a public reveal in the log. Unfinished goals are revealed in the epilogue.</li>
-            <li><b>Alliances &amp; syndicates.</b> Propose an alliance to another player; they accept or decline (bots judge your net worth). Allies give each other +1 on every roll, are likelier to fund your pitch, and hesitate to outbid you. Once a month, allied players can <b>syndicate-buy</b>: $2,500 each (1 action for the proposer) books half a leveraged duplex on each sheet (value $7,000, loan $4,500, +$140/mo each). Bots may offer you a syndicate — you accept or decline before any money moves. Or <b>betray</b> an ally (1 action): pocket 20% of their cash, capped at $1,000, lose Reputation and standing with The Startup Founders and City Hall, and never ally with them again; bots rarely do this to you. The app shows the exact amounts and asks you to confirm before either happens. The table will remember.</li>
+            <li><b>Alliances &amp; syndicates.</b> Propose an alliance to another player; they accept or decline (bots judge your net worth). Allies give each other +1 on joint-work moves (pitch, partner, property, venture, content, credit), top up the poorer ally at every payday (4% of the net-worth gap, up to $400), are likelier to fund your pitch, and hesitate to outbid you. Once a month, allied players can <b>syndicate-buy</b>: $2,500 each (1 action for the proposer) books half a leveraged duplex on each sheet (value $7,000, loan $4,500, +$100/mo each). Bots may offer you a syndicate — you accept or decline before any money moves. Or <b>betray</b> an ally (1 action): pocket 20% of their cash (up to $1,500) and the syndicate duplex you share, lose 2 Reputation and 2 standing with The Startup Founders and City Hall, and be shut out of new alliances for 3 months; bots do this occasionally, mostly to cash-rich allies. The app shows the exact amounts and asks you to confirm before either happens. The table will remember.</li>
           </ul>
           <p>The lesson: <b>price discovery, persuasion and trust are financial skills too</b> — auctions teach valuation under pressure, pitches teach raising capital, and alliances teach that partners are assets until they are liabilities.</p>
         </details>
@@ -1169,7 +1169,7 @@ var ACHIEVEMENTS = [
  {id:"trusted",name:"Trusted Name",title:"the Trusted Name",desc:"Reach +3 standing with 2 factions.",check:function(p){return FACTIONS.filter(function(f){return standingOf(p,f.id)>=3;}).length>=2;}},
  {id:"contract_pro",name:"Contract Pro",title:"the Contract Pro",desc:"Complete 2 faction contracts.",check:function(p){return p.contractsDone.length>=2;}},
  {id:"district_hopper",name:"District Hopper",title:"the District Hopper",desc:"Attempt moves in 5 different districts.",check:function(p){return (p.stats.districtsActed||[]).length>=5;}},
- {id:"freedom",name:"Financially Free",title:"Financially Free",desc:"Passive income reaches your freedom target (40% of expenses in a Season, 65% in a Quick game, 100% in longer games).",check:function(p){return passive(p)>=freedomGoal(p);}}
+ {id:"freedom",name:"Financially Free",title:"Financially Free",desc:"Passive income reaches your freedom target (roughly $1.3k/mo in a 6-month Season, $2.9k in a 12-month game, $5.2k at 20 months, $7.6k at 30).",check:function(p){return passive(p)>=freedomGoal(p);}}
 ];
 function achievementById(id){ return ACHIEVEMENTS.filter(function(a){return a.id===id;})[0] || null; }
 function awardTitle(p,title){
@@ -1245,6 +1245,7 @@ var CATEGORIES = [
  {key:"sell",label:"Sale / exit",attr:"neg",tag:"property",baseDC:11,cost:"free",re:/\b(sell|exit|liquidate|auction)\b/i},
  {key:"gamble",label:"Gamble",attr:"hus",tag:"none",baseDC:14,cost:"stake",re:/\b(gamble|lottery|casino|bet|roulette|poker)\b/i}
 ];
+var ALLY_CATS = ["pitch","partner","property","venture","content","loan"];
 var GENERIC = {key:"venture",label:"Bold new venture",attr:"hus",tag:"venture",baseDC:12,cost:"stake"};
 
 var S = null;
@@ -1270,9 +1271,11 @@ function netWorth(p){
 }
 function coverPct(p){ return passive(p)/totalExp(p)*100; }
 function freedomFactor(){ return S && S.freedomFactor ? S.freedomFactor : 1; }
-function freedomGoal(p){ return totalExp(p)*freedomFactor(); }
+/* The freedom line blends your own expenses (40%) with the city-wide cost of living of $3,300 (60%), so a thrifty profession is not handed an easier win. */
+function freedomBase(p){ return 0.4*totalExp(p) + 0.6*3300; }
+function freedomGoal(p){ return freedomBase(p)*freedomFactor(); }
 function freedomPct(p){ return Math.min(100, passive(p)/freedomGoal(p)*100); }
-function freedomLabel(){ var f=freedomFactor(); return f>=1 ? "all of your monthly expenses" : Math.round(f*100)+"% of your monthly expenses"; }
+function freedomLabel(){ return "your freedom target (a line set by your expenses, the city cost of living and the game length)"; }
 var BORROWED_NAMES = ["Bank loan","Credit facility","Investor note","Pitch investor note","Strings attached"];
 /* Cash you actually own: borrowed money and short-sale proceeds do not count toward "hold cash" goals. */
 function liquid(p){
@@ -1408,7 +1411,7 @@ function checkFreedom(final){
   var winners = S.players.filter(function(p){ return passive(p)>=freedomGoal(p); });
   if(winners.length){
     winners.sort(function(a,b){ return passive(b)/freedomGoal(b)-passive(a)/freedomGoal(a); });
-    gameOver(winners[0], "Passive income "+money(passive(winners[0]))+"/mo now reaches the freedom target of "+money(freedomGoal(winners[0]))+"/mo ("+freedomLabel()+"). Work is optional.");
+    gameOver(winners[0], "Passive income "+money(passive(winners[0]))+"/mo now reaches the freedom target of "+money(freedomGoal(winners[0]))+"/mo. Work is optional.");
     return true;
   }
   return false;
@@ -1508,7 +1511,7 @@ function newGame(){
              raises:0,betrayals:0,timesBetrayed:0,crits:0,critFails:0,phoenix:false,afterCritFail:false,
              wildsWins:0,allInWins:0,shortsOpened:0,districtsActed:[],
              startNW:pr.cash-pr.debt.amount,lowestNW:pr.cash-pr.debt.amount,dipped:false},
-      lastAssetAuctionRound:0,lastSyndicateRound:0,lastAllianceRound:0};
+      lastAssetAuctionRound:0,lastSyndicateRound:0,lastAllianceRound:0,allianceLock:0};
   }
   if(mode==="bots2"||mode==="bots3"){
     players.push(mk(heroName,false,0,$("archSel").value));
@@ -1524,7 +1527,7 @@ function newGame(){
   var story = STORY_CAMPAIGNS.filter(function(c){return c.id===$("campaignSel").value;})[0] || STORY_CAMPAIGNS[0];
   var prices={},history={},change={};
   Object.keys(TICKERS).forEach(function(k){ prices[k]=TICKERS[k].price; history[k]=[TICKERS[k].price]; change[k]=0; });
-  S = {players:players,current:0,firstSeat:0,turnCount:1,freedomFactor:(maxRounds<=6?0.4:(maxRounds<=12?0.65:1)),round:1,maxRounds:maxRounds,phase:"act",ap:2,pending:null,
+  S = {players:players,current:0,firstSeat:0,turnCount:1,freedomFactor:(maxRounds<=6?0.38:(maxRounds<=12?0.85:(maxRounds<=20?1.5:2.2))),round:1,maxRounds:maxRounds,phase:"act",ap:2,pending:null,
        narration:"",outcome:"",rollMath:"",d20:20,prices:prices,history:history,change:change,
        campaign:pick(CAMPAIGNS),headline:"",log:[],winner:null,token:1,hook:null,
        story:story,chapter:0,choicesMade:[],worldMod:null,chapterAwarded:{},epilogue:"",
@@ -1583,7 +1586,7 @@ function planFor(p,text,stake,riskKey,approachSel,catSel){
   var dc = clamp(rawDc, 6, 22);
   var skillMod = attrMod(p,approach);
   var tiredMod = p.energy<=2 ? -2 : 0;
-  var allyMod = (p.allies && p.allies.length) ? 1 : 0;
+  var allyMod = (p.allies && p.allies.length && ALLY_CATS.indexOf(cat.key)>=0) ? 1 : 0; /* allies help with joint work, not solo gambles */
   var mod = skillMod + distBonus + tiredMod + allyMod;
   var need = dc - mod;
   var chance = clamp((21-need)/20*100, 5, 95);
@@ -1607,7 +1610,7 @@ function planFor(p,text,stake,riskKey,approachSel,catSel){
     {label:"District",detail:distBonus?dist.name+" matches "+ATTRS[approach].name:dist.name+" gives no "+ATTRS[approach].name+" bonus",value:distBonus}
   ];
   if(tiredMod) rollParts.push({label:"Exhaustion",detail:"Energy "+p.energy+" / 10",value:tiredMod});
-  if(allyMod) rollParts.push({label:"Alliance support",detail:p.allies.map(function(i){return S.players[i].name;}).join(", ")+" has your back",value:allyMod});
+  if(allyMod) rollParts.push({label:"Alliance support",detail:p.allies.map(function(i){return S.players[i].name;}).join(", ")+" backs this joint-work move",value:allyMod});
   return {cat:cat,approach:approach,risk:risk,riskKey:riskKey,stake:stake,cost:costFor(cat,stake),
           dc:dc,rawDc:rawDc,mod:mod,need:need,distBonus:distBonus,campaignMod:campaignMod,contactMod:contactMod,
           wildsMod:wildsMod,faction:faction,factionMod:factionMod,chapterMod:chapterMod,worldMod:worldMod,
@@ -1627,7 +1630,7 @@ function pricingBreakdownHtml(p,plan){
   var afford = plan.cost<=p.cash;
   var html = '<div class="price-head"><span class="ptitle">Roll '+Math.max(1,plan.need)+' or higher to succeed</span>'+
     '<span class="pdc">≈'+plan.chance+'%</span></div>'+
-    '<div class="price-sub"><b>Counted as: '+esc(plan.cat.label)+'</b> (wrong? pick a Move type under Fine-tune) · costs '+money(plan.cost)+' up front'+
+    '<div class="price-sub"><b>Counted as: '+esc(plan.cat.label)+'</b> '+(plan.cat===GENERIC?'(no keywords matched, so it is treated as a new venture — pick a Move type under Fine-tune if that is wrong)':'(wrong? pick a Move type under Fine-tune)')+' · costs '+money(plan.cost)+' up front'+
     (afford?"":' · <span class="down">you only hold '+money(p.cash)+' cash</span>')+
     (plan.faction && factionRewardMult(p,plan.faction)>1 ? ' · '+esc(plan.faction.name)+' favour boosts rewards by '+Math.round((factionRewardMult(p,plan.faction)-1)*100)+'%' : '')+'</div>'+
     '<details class="why" id="pricingWhy"'+(pricingWhyOpen?" open":"")+'><summary>Why this difficulty? (optional)</summary>'+
@@ -1684,8 +1687,8 @@ function applyBenefit(p,plan,text,scale){
       return "The investor wires <b>"+money(amount)+"</b>. An investor claim of "+money(note)+" ("+money(notePay)+"/mo) goes on your sheet — funding is a claim on your future, not free money."+extra;
     }
     case "property": {
-      var loan = stake*3, pval = stake*4;
-      var cf = Math.max(10, pval*0.0095*scale - loan*0.004); /* rent minus mortgage interest: leverage cuts both ways */
+      var loan = stake*3, pval = Math.round(stake*(3.9+0.25*scale)); /* a good roll buys below market */
+      var cf = Math.max(10, stake*4*0.0095*scale - loan*0.004); /* rent minus mortgage interest: leverage cuts both ways */
       addAsset(p,title,"property",pval,loan,cf);
       return "<b>"+esc(title)+"</b> is yours: value "+money(pval)+", loan "+money(loan)+", rent minus mortgage interest <b>+"+money(cf)+"/mo</b>. Cash-on-cash "+Math.round(cf*12/stake*100)+"%/year, plus slow appreciation.";
     }
@@ -1769,8 +1772,8 @@ function applyBenefit(p,plan,text,scale){
     }
     default: { /* venture / generic */
       var vcf = stake*0.04*scale;
-      addAsset(p,title,"venture",stake*(0.85+0.15*scale),0,vcf);
-      return "<b>"+esc(title)+"</b> is alive: asset value "+money(stake*(0.85+0.15*scale))+", cash flow <b>+"+money(vcf)+"/mo</b>.";
+      addAsset(p,title,"venture",stake*(0.95+0.2*scale),0,vcf);
+      return "<b>"+esc(title)+"</b> is alive: asset value "+money(stake*(0.95+0.2*scale))+", cash flow <b>+"+money(vcf)+"/mo</b>.";
     }
   }
 }
@@ -2198,10 +2201,11 @@ function proposeAlliance(fromIdx,toIdx){
   if(!from || !to || from.allies.indexOf(toIdx)>=0) return false;
   if(from.allies.length>=2 || to.allies.length>=2) return false;
   if(from.betrayed.indexOf(toIdx)>=0 || to.betrayed.indexOf(fromIdx)>=0) return false;
+  if((from.allianceLock||0)>S.round || (to.allianceLock||0)>S.round) return false;
   S.allianceOffer = {from:fromIdx,to:toIdx};
   S.phase = "offer"; S.secretRevealed = false; S.funMsg = "";
   log("<b>Alliance:</b> "+esc(from.name)+" proposes an alliance to "+esc(to.name)+".");
-  S.narration = esc(from.name)+" offers "+esc(to.name)+" an alliance: +1 on each other's rolls, syndicate deals, pitch support — until someone betrays it.";
+  S.narration = esc(from.name)+" offers "+esc(to.name)+" an alliance: +1 on pitches, partnerships, property, ventures, content and credit moves, syndicate deals — and monthly mutual aid: the richer ally tops up the poorer — until someone betrays it.";
   S.outcome = "";
   renderAll();
   return true;
@@ -2215,7 +2219,7 @@ function resolveAlliance(accept){
   if(accept){
     from.allies.push(offer.to); to.allies.push(offer.from);
     from.stats.alliances++; to.stats.alliances++;
-    msg = "<b>Alliance formed:</b> "+esc(from.name)+" and "+esc(to.name)+" shake hands. +1 on every roll, syndicate buys unlocked, pitches and auctions just got friendlier.";
+    msg = "<b>Alliance formed:</b> "+esc(from.name)+" and "+esc(to.name)+" shake hands. +1 on joint-work moves (pitch, partner, property, venture, content, credit), syndicate buys unlocked — and each payday the richer ally tops up the poorer.";
     log("<b>Alliance formed:</b> "+esc(from.name)+" + "+esc(to.name)+".");
     var n1 = checkQuests(from), n2 = checkQuests(to);
     if(n1) msg += " "+n1;
@@ -2231,9 +2235,13 @@ function botAllianceAct(){
   if(!offer) return;
   var from = S.players[offer.from], to = S.players[offer.to];
   var prob = netWorth(from) >= netWorth(to)*0.7 ? 0.72 : 0.45;
+  if(from.stats.betrayals>0) prob *= 0.25; /* the table remembers a betrayer */
+  if(netWorth(to) > netWorth(from)+4000) prob *= 0.5; /* the richer player pays the mutual-aid bill */
   resolveAlliance(Math.random()<prob);
 }
-function betrayAmount(ally){ return Math.max(0,Math.min(1000,Math.round(ally.cash*0.2))); }
+function betrayAmount(ally){ return Math.max(0,Math.min(1500,Math.round(ally.cash*0.2))); }
+/* a betrayer walks off with the ally's half of any syndicate duplex bought together */
+function syndicateLoot(p,ally){ return ally.assets.filter(function(a){ return a.name.indexOf("Syndicate duplex with "+p.name)===0; }); }
 function executeSyndicate(fromIdx,toIdx){
   var p = S.players[fromIdx], ally = S.players[toIdx];
   if(S.ap<=0 || !ally || p.allies.indexOf(toIdx)<0) return false;
@@ -2241,9 +2249,9 @@ function executeSyndicate(fromIdx,toIdx){
   S.ap--; p.lastSyndicateRound = S.round; ally.lastSyndicateRound = S.round;
   p.stats.syndicates++; ally.stats.syndicates++;
   p.cash -= 2500; ally.cash -= 2500;
-  addAsset(p,"Syndicate duplex with "+ally.name+" (Month "+S.round+")","property",7000,4500,140);
-  addAsset(ally,"Syndicate duplex with "+p.name+" (Month "+S.round+")","property",7000,4500,140);
-  var msg = "<b>Syndicate buy!</b> "+esc(p.name)+" and "+esc(ally.name)+" each put in $2,500 and book half a leveraged duplex: value $7,000, loan $4,500, <b>+$140/mo</b> each.";
+  addAsset(p,"Syndicate duplex with "+ally.name+" (Month "+S.round+")","property",7000,4500,100);
+  addAsset(ally,"Syndicate duplex with "+p.name+" (Month "+S.round+")","property",7000,4500,100);
+  var msg = "<b>Syndicate buy!</b> "+esc(p.name)+" and "+esc(ally.name)+" each put in $2,500 and book half a leveraged duplex: value $7,000, loan $4,500, <b>+$100/mo</b> each.";
   log("<b>Syndicate:</b> "+esc(p.name)+" and "+esc(ally.name)+" bought a duplex together ($2,500 each).");
   var n1 = checkQuests(p), n2 = checkQuests(ally);
   if(n1) msg += " "+n1;
@@ -2263,8 +2271,8 @@ function proposeSyndicate(fromIdx,toIdx){
   if(from.cash<2500 || to.cash<2500 || from.lastSyndicateRound===S.round || to.lastSyndicateRound===S.round) return false;
   S.syndicateOffer = {from:fromIdx,to:toIdx};
   S.phase = "offer"; S.secretRevealed = false; S.funMsg = "";
-  log("<b>Syndicate offer:</b> "+esc(from.name)+" offers "+esc(to.name)+" a syndicate buy \u2014 $2,500 each for half a duplex each (+$140/mo).");
-  S.narration = esc(from.name)+" slides a duplex listing across the table to "+esc(to.name)+": <b>$2,500 each</b>, half a leveraged duplex each (value $7,000, loan $4,500, <b>+$140/mo</b>). Accept or decline \u2014 no money moves until you answer.";
+  log("<b>Syndicate offer:</b> "+esc(from.name)+" offers "+esc(to.name)+" a syndicate buy \u2014 $2,500 each for half a duplex each (+$100/mo).");
+  S.narration = esc(from.name)+" slides a duplex listing across the table to "+esc(to.name)+": <b>$2,500 each</b>, half a leveraged duplex each (value $7,000, loan $4,500, <b>+$100/mo</b>). Accept or decline \u2014 no money moves until you answer.";
   S.outcome = "";
   renderAll();
   return true;
@@ -2289,14 +2297,17 @@ function betrayAlly(allyIdx){
   S.ap--;
   var amount = betrayAmount(ally);
   ally.cash -= amount; p.cash += amount;
+  var loot = syndicateLoot(p,ally);
+  loot.forEach(function(a){ ally.assets.splice(ally.assets.indexOf(a),1); p.assets.push(a); });
+  p.allianceLock = S.round+3;
   p.allies = p.allies.filter(function(i){return i!==allyIdx;});
   ally.allies = ally.allies.filter(function(i){return i!==S.current;});
   p.betrayed.push(allyIdx); ally.betrayed.push(S.current);
   p.stats.betrayals++; ally.stats.timesBetrayed++;
-  p.attrs.rep = Math.max(3,p.attrs.rep-1);
-  var msg = "<b>Betrayal!</b> "+esc(p.name)+" pockets <b>"+money(amount)+"</b> from ally "+esc(ally.name)+" and walks. Reputation falls to "+p.attrs.rep+", and they can never ally again.";
-  msg += standingNote(p,factionById("founders"),-1);
-  msg += standingNote(p,factionById("council"),-1);
+  p.attrs.rep = Math.max(3,p.attrs.rep-2);
+  var msg = "<b>Betrayal!</b> "+esc(p.name)+" pockets <b>"+money(amount)+"</b>"+(loot.length?" and the syndicate duplex ("+loot.length+")":"")+" from ally "+esc(ally.name)+" and walks. Reputation falls to "+p.attrs.rep+"; they can never ally with "+esc(ally.name)+" again and nobody will ally with them for 3 months.";
+  msg += standingNote(p,factionById("founders"),-2);
+  msg += standingNote(p,factionById("council"),-2);
   log("<b>Betrayal:</b> "+esc(p.name)+" betrayed "+esc(ally.name)+" for "+money(amount)+".");
   var n = checkQuests(p);
   if(n) msg += " "+n;
@@ -2343,6 +2354,19 @@ function monthEnd(){
     p.energy = Math.min(10,p.energy+3);
     emergencyLoan(p);
     checkQuests(p);
+  });
+  /* alliances are obligations as well as perks: the richer ally supports the poorer one */
+  S.players.forEach(function(a,i){
+    a.allies.forEach(function(j){
+      if(j<=i) return;
+      var b = S.players[j], gap = netWorth(a)-netWorth(b);
+      var rich = gap>=0 ? a : b, poor = gap>=0 ? b : a;
+      var aid = Math.min(400, Math.round(Math.abs(gap)*0.04));
+      if(Math.abs(gap)>=2000 && aid>0 && rich.cash>=aid){
+        rich.cash -= aid; poor.cash += aid;
+        log("<b>Mutual aid:</b> "+esc(rich.name)+" tops up ally "+esc(poor.name)+" with "+money(aid)+" at payday.");
+      }
+    });
   });
   log("<b>Month "+S.round+" ends.</b> Payday collected for everyone (salary + passive − expenses).");
   S.campaign.bias += currentChapter().bias;
@@ -2457,7 +2481,7 @@ function botStep(){
   botAcceptContract(p);
   if(p.allies.length){
     var allyIdx = pick(p.allies), allyP = S.players[allyIdx];
-    if(S.round>=3 && allyP.cash>=500 && Math.random()<0.07){ betrayAlly(allyIdx); return; }
+    if(S.round>=3 && allyP.cash>=1500 && Math.random()<(allyP.cash>=4000 ? 0.05 : 0.015)){ betrayAlly(allyIdx); return; }
     if(p.cash>=2500 && allyP.cash>=2500 && p.lastSyndicateRound!==S.round && allyP.lastSyndicateRound!==S.round && Math.random()<0.4){
       if(allyP.isBot) syndicateBuy(allyIdx); else proposeSyndicate(S.current,allyIdx);
       return;
@@ -2466,26 +2490,64 @@ function botStep(){
   if(S.auctionRound!==S.round && Math.random()<0.3 && startAuction(p,false)) return;
   if(S.pitchRound!==S.round && Math.random()<0.22 && startPitch(p,pick(PITCH_PROMPTS))) return;
   if(!p.allies.length && p.lastAllianceRound!==S.round && Math.random()<0.35){
-    var targets = S.players.map(function(_,i){return i;}).filter(function(i){ return i!==S.current && S.players[i].allies.length<2 && p.betrayed.indexOf(i)<0 && S.players[i].betrayed.indexOf(S.current)<0; });
+    var targets = S.players.map(function(_,i){return i;}).filter(function(i){ return i!==S.current && S.players[i].allies.length<2 && p.betrayed.indexOf(i)<0 && S.players[i].betrayed.indexOf(S.current)<0 && (p.allianceLock||0)<=S.round && (S.players[i].allianceLock||0)<=S.round; });
     if(targets.length){ p.lastAllianceRound = S.round; p.proposedAlliance = true; if(proposeAlliance(S.current,pick(targets))) return; }
   }
-  var distIdx = ri(0,DISTRICTS.length-1);
-  if(p.contract && Math.random()<0.5){
-    var home = factionById(p.contract).districtId;
-    DISTRICTS.forEach(function(d,i){ if(d.id===home) distIdx = i; });
-  }
-  p.district = distIdx;
-  var suggestion = pick(DISTRICTS[distIdx].suggest);
-  var stake = suggestion[1];
-  while(stake>500 && stake>p.cash) stake = stake>15000?15000:(stake>5000?5000:(stake>2000?2000:500));
-  var text = suggestion[0], risk = suggestion[2];
-  if(p.cash<700){ text = "Negotiate a raise with my boss"; stake = 2000; risk = "cautious"; }
+  var mv = botPickMove(p);
+  if(!mv){ S.ap = 0; renderAll(); setTimeout(function(){ if(S.phase==="act" && cur()===p) endTurn(); },400); return; }
+  p.district = mv.dist;
+  var text = mv.text, stake = mv.stake, risk = mv.risk;
   if(p.energy<=2 && p.cash>=300){ text = "Rest and recharge for a few days"; stake = 500; risk = "cautious"; }
   renderAll();
   setTimeout(function(){
     if(S.phase!=="act" || cur()!==p) return;
     performAction(p,text,stake,risk,"auto");
   },550);
+}
+/* Bots score every candidate move by chance x payoff - (1-chance) x loss, over the months that remain. */
+var BOT_EXTRA = [["Negotiate a raise with my boss",[2000,5000,15000,30000]],["Take a certification course",[2000,5000]],["Buy index fund shares",[2000,5000,15000]],["Launch a food truck",[2000,5000,15000]],["Buy a rental condo",[5000,15000]],["Start a podcast about money",[2000]]];
+function botMoveScore(p,plan,H){
+  var m = plan.risk.mult * (plan.district.id==="wilds"?1.4:1) * factionRewardMult(p,plan.faction);
+  var st = plan.stake, c = plan.cost, k = plan.cat.key, gain = 0, salv = 0;
+  if(k==="market"){ gain = st*0.30*m; salv = 0.35; }
+  else if(k==="short"){ gain = st*0.35*m; salv = 0; }
+  else if(k==="venture"){ gain = st*(-0.05+0.2*m + 0.04*m*H); salv = 0.4; }
+  else if(k==="property"){ gain = st*((-0.1+0.25*m) + (0.038*m-0.012)*H); salv = 0.4; }
+  else if(k==="content"){ gain = st*((0.8*m-1) + 0.032*m*H); salv = 0.4; }
+  else if(k==="partner"){ gain = st*(0.02*m*H - 0.01); salv = 0.4; }
+  else if(k==="negotiate"){
+    var room = Math.max(0, Math.round((p.baseSalary||p.salary)*1.5) - p.salary);
+    gain = Math.min(room, Math.min(650,st*0.022*m)*Math.pow(0.6,p.stats.raises||0)) * H; salv = 0;
+  }
+  else if(k==="learn"){
+    var room2 = Math.max(0, Math.round((p.baseSalary||p.salary)*1.5) - p.salary);
+    gain = Math.min(room2,500,c*0.035*m)*H - c; salv = 0;
+  }
+  else return -1; /* loans, pitches, sales, gambles, shady schemes and rest are never a bot's plan */
+  return plan.chance/100*gain - (1-plan.chance/100)*c*(1-salv);
+}
+function botPickMove(p){
+  var H = Math.max(1, S.maxRounds - S.round), best = null, home = p.district;
+  var seen = {};
+  function consider(di,text,stake,risk){
+    if(stake>p.cash-300) return;
+    var key = di+"|"+text+"|"+stake+"|"+risk; if(seen[key]) return; seen[key] = 1;
+    p.district = di;
+    var plan = planFor(p,text,stake,risk,"auto");
+    if(plan.cost>p.cash-300) return;
+    var sc = botMoveScore(p,plan,H);
+    if(sc<=0) return;
+    sc *= 0.85 + Math.random()*0.3;
+    if(!best || sc>best.score) best = {score:sc,dist:di,text:text,stake:stake,risk:risk};
+  }
+  DISTRICTS.forEach(function(d,di){
+    d.suggest.forEach(function(sg){
+      [sg[1],2000,5000,15000].forEach(function(stk){ ["balanced","cautious","bold"].forEach(function(r){ consider(di,sg[0],stk,r); }); });
+    });
+    BOT_EXTRA.forEach(function(ex){ ex[1].forEach(function(stk){ ["balanced","cautious"].forEach(function(r){ consider(di,ex[0],stk,r); }); }); });
+  });
+  p.district = home;
+  return best;
 }
 function scheduleBot(){
   var p = cur(), token = S.token;
@@ -2989,7 +3051,7 @@ function renderFun(){
     html += '</div>';
   } else if(S.allianceOffer){
     var offer = S.allianceOffer, from = S.players[offer.from], to = S.players[offer.to];
-    html += '<div class="fun-active"><h4>Alliance offer — answer needed</h4><p>'+esc(from.name)+' proposes an alliance to <b>'+esc(to.name)+'</b>: +1 on each other\'s rolls, syndicate buys, pitch support.'+
+    html += '<div class="fun-active"><h4>Alliance offer — answer needed</h4><p>'+esc(from.name)+' proposes an alliance to <b>'+esc(to.name)+'</b>: +1 on joint-work moves (pitch, partner, property, venture, content, credit), syndicate buys, and monthly mutual aid from the richer ally to the poorer.'+
       (to.isBot?' They are deciding…':' Pass the device to '+esc(to.name)+' to answer.')+'</p>';
     if(!to.isBot) html += '<div class="funbtns"><button type="button" class="primary" data-fun="ally-yes">Accept alliance</button>'+
       '<button type="button" data-fun="ally-no">Decline</button></div>';
@@ -2998,7 +3060,7 @@ function renderFun(){
     var so = S.syndicateOffer, sFrom = S.players[so.from], sTo = S.players[so.to];
     html += '<div class="fun-active"><h4>Syndicate offer from '+esc(sFrom.name)+'</h4>'+
       '<p><b>Terms:</b> you each pay <b>$2,500</b> (your cash '+money(sTo.cash)+' \u2192 '+money(sTo.cash-2500)+'; '+esc(sFrom.name)+' '+money(sFrom.cash)+' \u2192 '+money(sFrom.cash-2500)+'). '+
-      'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$140/mo</b> passive income each. '+
+      'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$100/mo</b> passive income each. '+
       esc(sFrom.name)+' spends the action; declining costs nothing and no money moves.</p>';
     if(!sTo.isBot) html += '<div class="funbtns"><button type="button" class="primary" data-fun="syn-yes">Accept — pay $2,500</button>'+
       '<button type="button" data-fun="syn-no">Decline</button></div>';
@@ -3009,14 +3071,14 @@ function renderFun(){
     if(S.confirmFun.kind==="syndicate"){
       html += '<div class="fun-active"><h4>Syndicate buy with '+esc(cAlly.name)+' — confirm?</h4>'+
         '<p><b>Terms:</b> you each pay <b>$2,500</b> (your cash '+money(p.cash)+' \u2192 '+money(p.cash-2500)+'; '+esc(cAlly.name)+' '+money(cAlly.cash)+' \u2192 '+money(cAlly.cash-2500)+'). '+
-        'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$140/mo</b> passive income each. Costs you 1 action; once a month.</p>'+
+        'You each book half a leveraged duplex: value $7,000, loan $4,500, equity $2,500, <b>+$100/mo</b> passive income each. Costs you 1 action; once a month.</p>'+
         '<div class="funbtns"><button type="button" class="primary" data-fun="confirm-yes">Confirm syndicate buy</button>'+
         '<button type="button" data-fun="confirm-no">Cancel</button></div></div>';
     } else {
       var bAmt = betrayAmount(cAlly);
       html += '<div class="fun-active"><h4>Betray '+esc(cAlly.name)+' — confirm?</h4>'+
-        '<p><b>Terms:</b> you pocket <b>'+money(bAmt)+'</b> (20% of '+esc(cAlly.name)+'\'s '+money(cAlly.cash)+' cash, capped at $1,000) and they lose the same. '+
-        'The alliance ends for good — you can never ally again. Your Reputation falls '+p.attrs.rep+' \u2192 '+Math.max(3,p.attrs.rep-1)+', The Startup Founders \u22121, City Hall \u22121. Costs 1 action.</p>'+
+        '<p><b>Terms:</b> you pocket <b>'+money(bAmt)+'</b> (20% of '+esc(cAlly.name)+'\'s '+money(cAlly.cash)+' cash, capped at $1,500) and they lose the same'+(syndicateLoot(p,cAlly).length?', plus you walk off with the syndicate duplex':'')+'. '+
+        'The alliance ends for good, and no one will ally with you for 3 months. Your Reputation falls '+p.attrs.rep+' \u2192 '+Math.max(3,p.attrs.rep-2)+', The Startup Founders \u22122, City Hall \u22122. Costs 1 action.</p>'+
         '<div class="funbtns"><button type="button" class="amber" data-fun="confirm-yes">Confirm betrayal · pocket '+money(bAmt)+'</button>'+
         '<button type="button" data-fun="confirm-no">Cancel — stay allied</button></div></div>';
     }
@@ -3034,7 +3096,7 @@ function renderFun(){
       '<div class="funbtns"><button type="button" data-fun="secret-reveal">Reveal my secret goal</button></div>';
 
     var targets = S.players.map(function(pl,i){return i;}).filter(function(i){
-      return i!==S.current && p.allies.indexOf(i)<0 && S.players[i].allies.length<2 && p.betrayed.indexOf(i)<0 && S.players[i].betrayed.indexOf(S.current)<0;
+      return i!==S.current && p.allies.indexOf(i)<0 && S.players[i].allies.length<2 && p.betrayed.indexOf(i)<0 && S.players[i].betrayed.indexOf(S.current)<0 && (p.allianceLock||0)<=S.round && (S.players[i].allianceLock||0)<=S.round;
     });
     var proposeVal = targets.indexOf(parseInt(S.proposeSelIdx,10))>=0 ? S.proposeSelIdx : (targets.length?String(targets[0]):"");
     var allyVal = p.allies.indexOf(parseInt(S.allyActionSelIdx,10))>=0 ? S.allyActionSelIdx : (p.allies.length?String(p.allies[0]):"");
@@ -3062,8 +3124,8 @@ function renderFun(){
         '</small></summary><div class="funcard">'+
         '<div class="secretbox">'+secretHtml+'</div>'+
         '<p>'+(p.allies.length?'<b>Allies:</b> '+p.allies.map(function(i){return esc(S.players[i].name);}).join(", ")+' (+1 on your rolls).':'No allies yet. Allies give +1 on rolls and unlock syndicate buys.')+'</p>'+
-        '<div class="secretbox"><b>Syndicate buy</b> (allies only, once a month): $2,500 each \u2192 half a leveraged duplex each (value $7,000, loan $4,500, +$140/mo). Proposer spends 1 action; bots may offer one to you.<br>'+
-        '<b>Betrayal</b> (allies only, 1 action): pocket 20% of your ally\'s cash, capped at $1,000; alliance ends for good, Reputation \u22121, The Startup Founders \u22121, City Hall \u22121. Bots rarely do this. Exact amounts are shown and confirmed before either happens.</div>';
+        '<div class="secretbox"><b>Syndicate buy</b> (allies only, once a month): $2,500 each \u2192 half a leveraged duplex each (value $7,000, loan $4,500, +$100/mo). Proposer spends 1 action; bots may offer one to you.<br>'+
+        '<b>Betrayal</b> (allies only, 1 action): pocket 20% of your ally\'s cash, capped at $1,500, plus the syndicate duplex you bought together; alliance ends for good, nobody allies with you for 3 months, Reputation \u22122, The Startup Founders \u22122, City Hall \u22122. Bots do this occasionally, mostly to cash-rich allies. Exact amounts are shown and confirmed before either happens.</div>';
     if(!p.isBot){
       if(targets.length && p.allies.length<2){
         html += '<label>Propose alliance to<select id="proposeSel">'+targets.map(function(i){
