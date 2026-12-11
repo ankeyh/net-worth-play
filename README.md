@@ -26,4 +26,4 @@ Open https://ankeyh.github.io/net-worth-play/ in any browser — no sign-up, no 
 
 ## Status
 
-Playable prototype, v0.5. Playtested for a full 6-month season solo vs. bots. Dec 10: right panel simplified to a turn-first layout ("What to do now", grouped Do a deal / Play with the table / Free moves) and factions renamed to self-explanatory names. Still polishing — playtest with real people is the next step.
+Playable prototype, v0.6 (balance pass: shorts capped with a borrow fee, pitching and selling no longer create money, raises and learning capped, market moves buy real shares, professions equalised, first seat rotates, freedom target scales with game length — 40% / 65% / 100% of expenses for 6 / 12 / 20+ months, judged at each month-end; the biggest net-worth growth wins otherwise). Playtested for a full 6-month season solo vs. bots. Dec 10: right panel simplified to a turn-first layout ("What to do now", grouped Do a deal / Play with the table / Free moves) and factions renamed to self-explanatory names. Still polishing — playtest with real people is the next step.

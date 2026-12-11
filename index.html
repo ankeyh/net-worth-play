@@ -485,10 +485,10 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       </label>
       <label>Length
         <select id="lenSel">
-          <option value="6" selected>Season · 6 months</option>
-          <option value="12">Quick · 12 months</option>
-          <option value="20">Standard · 20 months</option>
-          <option value="30">Long · 30 months</option>
+          <option value="6" selected>Season · 6 months (freedom = 40% of expenses)</option>
+          <option value="12">Quick · 12 months (freedom = 65%)</option>
+          <option value="20">Standard · 20 months (freedom = 100%)</option>
+          <option value="30">Long · 30 months (freedom = 100%)</option>
         </select>
       </label>
       <label>&nbsp;<button class="primary" id="newBtn" type="button">New campaign</button></label>
@@ -563,6 +563,9 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
                     <option value="cre">Credit</option>
                     <option value="rep">Reputation</option>
                   </select>
+                </label>
+                <label>Move type
+                  <select id="catSel"></select>
                 </label>
                 <label>Risk level
                   <select id="riskSel">
@@ -640,7 +643,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       <section class="panel" id="panel-market" role="tabpanel" hidden>
         <h4 class="sec">Stock market — prices move every month</h4>
         <div id="marketBox"></div>
-        <p class="note">Dividends count as passive income. Shorting profits when a price falls but the shares you owe are a liability on your balance sheet until you cover. Each trade costs a $5 commission — waived if The Market Traders know you (standing +2 or better).</p>
+        <p class="note">Dividends count as passive income. Shorting profits when a price falls but the shares you owe are a liability on your balance sheet until you cover. Shorts are capped at half your net worth (minimum $1,500 of shares) and cost a 2% borrow fee every month. Each trade costs a $5 commission — waived if The Market Traders know you (standing +2 or better).</p>
       </section>
 
       <section class="panel" id="panel-sheets" role="tabpanel" hidden>
@@ -654,8 +657,8 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
         <p><b>Players:</b> 2–4 · <b>Ages:</b> 12+ · <b>Time:</b> 30–90 minutes. The default game is a <b>Season of 6 months</b>, with the four campaign chapters compressed so the full story arc lands in one sitting; 12/20/30-month campaigns stretch the same chapters out. This book describes the app as it plays today — Season default, bot syndicates and betrayals, district banners and shortcuts, the light Blueprint Map board, and titles &amp; achievements (§16). A role-playing game of money: the app is the <b>Wealth Master (GM)</b>, the board is a map of districts, and there is no fixed move list. You describe what your character attempts; the GM prices it, sets a difficulty, and rolls. The one anchor that never moves is the <b>balance sheet</b> — every wild idea must land as an asset, a liability, cash, or monthly cash flow.</p>
 
         <details open><summary>1 · Objective — freedom, not bankruptcy</summary>
-          <p>You win <b>immediately</b> when your <b>passive income</b> (rent, business profit, dividends, royalties) equals or exceeds your <b>total monthly expenses</b> (living costs + taxes + all debt payments). Work becomes optional.</p>
-          <p>If nobody reaches freedom by the final month, highest <b>net worth</b> (cash + asset values + stock value − all debts − shares owed on shorts) wins. Ties break by campaign points, then lifestyle points, then achievements earned (§16) — so the player who played the loudest game wins the quiet tie.</p>
+          <p>You win at the next <b>month-end payday</b> when your <b>passive income</b> (rent, business profit, dividends, royalties) reaches your <b>freedom target</b>: a share of your <b>total monthly expenses</b> (living costs + taxes + all debt payments) — <b>40%</b> in a 6-month Season, <b>65%</b> in a 12-month Quick game, <b>100%</b> in longer games. Freedom is checked once a month, so turn order never decides it.</p>
+          <p>If nobody reaches freedom by the final month, the biggest <b>net-worth growth</b> since the start (net worth = cash + asset values + stock value − all debts − shares owed on shorts) wins, so every profession starts level. The first seat rotates every month. Ties break by campaign points, then lifestyle points, then achievements earned (§16) — so the player who played the loudest game wins the quiet tie.</p>
           <p>Winning is not the only score. <b>Titles and achievements</b> (§16) reward how you played — auction shark, landlord king, comeback kid, betrayer — and are retold in the epilogue whether you win or not.</p>
           <p>The lesson in one line: <b>assets put money in your pocket every month; liabilities take money out.</b> How you get there is entirely up to you — that is the D&amp;D part.</p>
         </details>
@@ -747,19 +750,19 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
           <div class="example">Worked example — “Pitch an investor on a budgeting app”<br>
           Stake sought $5,000 · Hustle 14 (+2) · Startup Hub (+1) · DC 13<br>
           Roll 11 + 3 = 14 → Success. Investor wires $5,000 cash.<br>
-          Balance sheet: cash +$5,000, “Investor note” liability $2,750,<br>
-          payment $40/mo. Funding is never free money — it is a claim<br>
-          on your future, priced like one.</div>
+          Balance sheet: cash +$5,000, “Investor note” liability $5,000,<br>
+          payment $100/mo. Funding is never free money — it is a claim<br>
+          on your future, priced like one. (Pitching costs 5% of the stake up front.)</div>
           <div class="example">Worked example — “Flip a duplex in the Suburbs”<br>
           Stake (down payment) $15,000 · Negotiation 13 (+1) · Suburbs (+1) · DC 14<br>
           Roll 16 + 2 = 18 → Success. Asset value $60,000, loan $45,000,<br>
-          cash flow +$570/mo after the mortgage payment.<br>
-          Cash-on-cash: $570 × 12 ÷ $15,000 = 46% / year.</div>
+          rent minus mortgage interest +$390/mo.<br>
+          Cash-on-cash: $390 × 12 ÷ $15,000 = 31% / year.</div>
           <ul>
             <li><b>Ventures &amp; content</b> become assets with monthly cash flow that drifts up or down each month — businesses are alive.</li>
-            <li><b>Property</b> uses leverage: your stake is the down payment, the bank funds the rest, cash flow is quoted after the mortgage.</li>
-            <li><b>Market moves</b> settle in cash; <b>shorts</b> leave shares owed as a liability until covered.</li>
-            <li><b>Negotiation &amp; learning</b> raise salary — powerful for funding assets, but salary is never passive income.</li>
+            <li><b>Property</b> uses leverage: your stake is the down payment, the bank funds the rest, and cash flow is rent minus mortgage interest — leverage amplifies good rolls and thins the margin on weak ones.</li>
+            <li><b>Market moves</b> land as real shares in your portfolio (their price and dividends are real from then on); <b>shorts</b> leave shares owed as a liability until covered.</li>
+            <li><b>Negotiation &amp; learning</b> raise salary — each ask is worth less, pay tops out at 150% of your start, and salary is never passive income.</li>
             <li><b>Credit moves</b> put cash in hand and a payment on your sheet; your Credit attribute prices the payment.</li>
             <li><b>Shady moves</b> are adjudicated too — and usually end with fines, audits and reputation damage. The GM is not a loophole.</li>
           </ul>
@@ -777,7 +780,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
             <li><b>Debts amortize:</b> interest is charged (credit cards at 22% APR hurt most), the rest reduces your balance.</li>
             <li><b>Assets evolve:</b> property appreciates slowly; ventures and content cash flows drift with their fortunes.</li>
             <li><b>Market update:</b> a headline moves one sector; the campaign event biases the tape.</li>
-            <li><b>Energy</b> partly restores. <b>Freedom check:</b> passive income covering expenses wins on the spot.</li>
+            <li><b>Energy</b> partly restores. <b>Freedom check:</b> passive income reaching your freedom target wins at payday.</li>
           </ol>
           <p>Cash below $0 triggers an automatic emergency bank loan in $5,000 steps. Nobody is eliminated — debt is the punishment, and climbing out is a storyline.</p>
         </details>
@@ -792,7 +795,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
           </table>
           <ul>
             <li>Trade in lots of 10 shares, $5 commission, any time on your turn. Dividends count as passive income.</li>
-            <li><b>Short 10</b> sells borrowed shares: cash now, shares owed as a liability. Cover cheaper to profit; cover dearer to bleed.</li>
+            <li><b>Short 10</b> sells borrowed shares: cash now, shares owed as a liability, a 2% monthly borrow fee, and a cap of half your net worth. Cover cheaper to profit; cover dearer to bleed.</li>
             <li>Bank loans come in $5,000 steps; your Credit modifier lowers the monthly payment. Repayments hit your highest-rate debt first.</li>
             <li>Every debt payment raises the passive income you need to win. Leverage into cash-flowing assets accelerates freedom; leverage into lifestyle delays it.</li>
           </ul>
@@ -883,7 +886,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
       </section>
     </aside>
   </main>
-  <footer>Prototype v0.5 — Wealth Master edition: 6-month Season by default (chapters compressed, epilogue included), three four-chapter campaigns, five factions (The Bank, The Landlords, The Startup Founders, City Hall, The Market Traders) with standing and contracts, hot-deal auctions and live asset trading, 60-second pitch battles, secret goals, alliances, syndicate buys and betrayals (bots offer and rarely betray), district banner with shortcuts, light Blueprint Map board, twenty titles &amp; achievements to collect, character sheets and free-form d20 adjudication, anchored to the balance sheet. Numbers are simplified for teaching, not financial advice.</footer>
+  <footer>Prototype v0.6 — Wealth Master edition: 6-month Season by default (chapters compressed, epilogue included), three four-chapter campaigns, five factions (The Bank, The Landlords, The Startup Founders, City Hall, The Market Traders) with standing and contracts, hot-deal auctions and live asset trading, 60-second pitch battles, secret goals, alliances, syndicate buys and betrayals (bots offer and rarely betray), district banner with shortcuts, light Blueprint Map board, twenty titles &amp; achievements to collect, character sheets and free-form d20 adjudication, anchored to the balance sheet. Numbers are simplified for teaching, not financial advice.</footer>
 </div>
 
 <script>
@@ -955,17 +958,17 @@ var DISTRICT_GUIDE = {
  wilds:{line:"No +1 here \u2014 moves are +1 DC, rewards \u00d71.4, and crits land on 19\u201320.",label:"Load a bold move",kind:"load",cost:"Free to load \u00b7 rolling costs 1 action"}
 };
 var TICKERS = {
-  TECH:{name:"NovaTech",price:142,div:0.18,vol:1.6},
-  BANK:{name:"The Bank",price:68,div:0.42,vol:0.7},
-  NRGY:{name:"Solara Energy",price:54,div:0.35,vol:1.1},
-  HLTH:{name:"MedCore Health",price:96,div:0.28,vol:0.8}
+  TECH:{name:"NovaTech",price:142,div:0.50,vol:1.6},
+  BANK:{name:"The Bank",price:68,div:1.10,vol:0.7},
+  NRGY:{name:"Solara Energy",price:54,div:0.90,vol:1.1},
+  HLTH:{name:"MedCore Health",price:96,div:0.70,vol:0.8}
 };
 var PROFESSIONS = [
- {title:"Teacher",salary:3800,living:2100,tax:550,cash:5200,debt:{name:"Student loan",amount:8000,payment:180,rate:0.06}},
- {title:"Engineer",salary:7200,living:3200,tax:1250,cash:6500,debt:{name:"Student loan",amount:18000,payment:360,rate:0.06}},
- {title:"Nurse",salary:5400,living:2600,tax:900,cash:5600,debt:{name:"Student loan",amount:12000,payment:260,rate:0.06}},
- {title:"Designer",salary:5000,living:2500,tax:800,cash:4800,debt:{name:"Credit card",amount:4000,payment:160,rate:0.22}},
- {title:"Sales Rep",salary:4600,living:2300,tax:750,cash:4400,debt:{name:"Car loan",amount:9000,payment:320,rate:0.08}},
+ {title:"Teacher",salary:3800,living:1900,tax:480,cash:5200,debt:{name:"Student loan",amount:8000,payment:160,rate:0.06}},
+ {title:"Engineer",salary:6000,living:3300,tax:1150,cash:5600,debt:{name:"Student loan",amount:10000,payment:200,rate:0.06}},
+ {title:"Nurse",salary:5000,living:2650,tax:800,cash:5400,debt:{name:"Student loan",amount:8000,payment:190,rate:0.06}},
+ {title:"Designer",salary:4700,living:2450,tax:750,cash:4800,debt:{name:"Credit card",amount:4000,payment:160,rate:0.22}},
+ {title:"Sales Rep",salary:4600,living:2250,tax:750,cash:5000,debt:{name:"Car loan",amount:9000,payment:260,rate:0.08}},
  {title:"Chef",salary:4200,living:2150,tax:620,cash:4600,debt:{name:"Credit card",amount:3000,payment:130,rate:0.22}}
 ];
 var COLORS = ["#f2b33d","#2dd4bf","#fb7185","#60a5fa"];
@@ -990,7 +993,7 @@ var FACTIONS = [
   cats:["loan"],desc:"The lender. Agenda: lend safely and be repaid. On-time payments and a cash buffer earn trust; defaults are remembered.",
   perk:"At +2 borrow payments −$25/mo; at +3 −$50/mo and cheaper credit moves. Standing +1 cuts credit DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
   redline:"Defaulting or maxing a credit card (−2 standing).",
-  contract:{name:"Trusted Borrower",desc:"Hold at least $8,000 in cash — a buffer Priya can see.",reward:600,check:function(p){return p.cash>=8000;}}},
+  contract:{name:"Trusted Borrower",desc:"Hold at least $8,000 of your own cash (borrowed money and short-sale proceeds do not count) — a buffer Priya can see.",reward:600,check:function(p){return liquid(p)>=8000;}}},
  {id:"landlords",name:"The Landlords",npc:"Old Tomas, who owns half the rental streets",districtId:"suburbs",district:"The Suburbs",color:"#0c9a68",
   cats:["property","sell"],desc:"The property insiders. Agenda: steady rents, rising values, no drama on their streets. Fair dealing opens off-market doors.",
   perk:"At +2 off-market deals come to you first; at +3 a syndicate invitation. Standing +1 cuts property and sale DC by 1, +2/+3 by 2; rewards +10% at +2, +20% at +3.",
@@ -1019,9 +1022,9 @@ var STORY_CAMPAIGNS = [
    {name:"Easy Money",brief:"Loans are cheap, shares climb, everyone looks clever. The Bank is offering generous credit — build something real before the music stops.",focus:"The Bank",favour:"market",punish:"learn",bias:1,
     objective:{desc:"Own a cash-flowing asset or 20 shares when the chapter ends.",reward:600,check:function(p){return p.assets.length>=1||totalShares(p)>=20;}}},
    {name:"Cracks",brief:"One ticker wobbles, a landlord overextends, and rumours move through The Market Traders — where Sal is selling “guaranteed” schemes.",focus:"The Market Traders",favour:"learn",punish:"property",bias:0,
-    objective:{desc:"Hold at least $3,000 in cash when the chapter ends.",reward:700,check:function(p){return p.cash>=3000;}}},
+    objective:{desc:"Hold at least $3,000 in cash when the chapter ends.",reward:700,check:function(p){return liquid(p)>=3000;}}},
    {name:"The Crash",brief:"The bubble bursts. Shares fall, credit tightens, jobs wobble, and City Hall debates a rescue.",focus:"City Hall",favour:"content",punish:"market",bias:-1,
-    objective:{desc:"Hold at least $4,000 in cash, or reach $200/mo passive income, when the chapter ends.",reward:850,check:function(p){return p.cash>=4000||passive(p)>=200;}}},
+    objective:{desc:"Hold at least $4,000 in cash, or reach $200/mo passive income, when the chapter ends.",reward:850,check:function(p){return liquid(p)>=4000||passive(p)>=200;}}},
    {name:"The Rebuild",brief:"Cheap assets, scarred rivals, and a chance to buy well. The Landlords are holding a fire sale.",focus:"The Landlords",favour:"property",punish:"credit",bias:1,
     objective:{desc:"Reach $350/mo passive income by the chapter's end.",reward:1000,check:function(p){return passive(p)>=350;}}}],
   decisions:[
@@ -1071,9 +1074,9 @@ var STORY_CAMPAIGNS = [
  {id:"housing",name:"The Housing Boom",tagline:"A new transit line will revalue half the city — if City Hall approves it.",
   chapters:[
    {name:"Rumours",brief:"Cheap streets and quiet buying. The Landlords are moving before the signs go up.",focus:"The Landlords",favour:"property",punish:"market",bias:0,
-    objective:{desc:"Own a property asset, or hold at least $6,000 in cash for a deposit, when the chapter ends.",reward:600,check:function(p){return p.assets.some(function(a){return a.kind==="property";})||p.cash>=6000;}}},
+    objective:{desc:"Own a property asset, or hold at least $6,000 in cash for a deposit, when the chapter ends.",reward:600,check:function(p){return p.assets.some(function(a){return a.kind==="property";})||liquid(p)>=6000;}}},
    {name:"The Developer Arrives",brief:"Offers, pressure and branching choices. Every street suddenly has a price and a story.",focus:"The Market Traders",favour:"credit",punish:"learn",bias:1,
-    objective:{desc:"Hold at least $5,000 in cash, or own a property asset, when the chapter ends.",reward:700,check:function(p){return p.cash>=5000||p.assets.some(function(a){return a.kind==="property";});}}},
+    objective:{desc:"Hold at least $5,000 in cash, or own a property asset, when the chapter ends.",reward:700,check:function(p){return liquid(p)>=5000||p.assets.some(function(a){return a.kind==="property";});}}},
    {name:"The Vote",brief:"Lobby, organise, or bet. City Hall decides whether the transit line — and the boom — is real.",focus:"City Hall",favour:"content",punish:"property",bias:0,
     objective:{desc:"Gather 2 contacts, or reach $250/mo passive income, when the chapter ends.",reward:850,check:function(p){return p.contacts.length>=2||passive(p)>=250;}}},
    {name:"Aftermath",brief:"Rents, taxes and neighbours all change. Winning by displacing everyone is allowed — and remembered by every faction.",focus:"The Landlords",favour:"property",punish:"credit",bias:1,
@@ -1105,7 +1108,7 @@ var QUESTS = [
  {key:"level3",name:"Seasoned",desc:"Reach level 3.",reward:500,check:function(p){return p.level>=3;}},
  {key:"passive1000",name:"Four Figures",desc:"Reach $1,000/mo passive income.",reward:1000,check:function(p){return passive(p)>=1000;}},
  {key:"nw25k",name:"Empire Builder",desc:"Reach $25,000 net worth.",reward:1000,check:function(p){return netWorth(p)>=25000;}},
- {key:"freedom50",name:"Halfway Free",desc:"Passive income covers half your expenses.",reward:1500,check:function(p){return freedomPct(p)>=50;}},
+ {key:"freedom50",name:"Halfway Free",desc:"Passive income covers half your expenses.",reward:1500,check:function(p){return coverPct(p)>=50;}},
  {key:"contacts3",name:"Well Connected",desc:"Gather 3 contacts.",reward:750,check:function(p){return p.contacts.length>=3;}}
 ];
 var HOOKS = [
@@ -1138,7 +1141,7 @@ var SECRET_GOALS = [
  {name:"Trusted Ally",title:"the Trusted Ally",desc:"Form an alliance with another player.",reward:1000,check:function(p){return p.stats.alliances>=1;}},
  {name:"Dividend Baron",title:"the Dividend Baron",desc:"Hold 40 shares across the market.",reward:1000,check:function(p){return totalShares(p)>=40;}},
  {name:"Landlord in Secret",title:"the Landlord",desc:"Own 2 property assets.",reward:1000,check:function(p){return p.assets.filter(function(a){return a.kind==="property";}).length>=2;}},
- {name:"Cash King",title:"the Cash King",desc:"Hold at least $10,000 in cash.",reward:1000,check:function(p){return p.cash>=10000;}},
+ {name:"Cash King",title:"the Cash King",desc:"Hold at least $10,000 in cash.",reward:1000,check:function(p){return liquid(p)>=10000;}},
  {name:"Faction Favourite",title:"the Faction Favourite",desc:"Reach +3 standing with any faction.",reward:1000,check:function(p){return FACTIONS.some(function(f){return standingOf(p,f.id)>=3;});}},
  {name:"Connector",title:"the Connector",desc:"Gather 3 contacts.",reward:1000,check:function(p){return p.contacts.length>=3;}},
  {name:"Quiet Compounder",title:"the Quiet Compounder",desc:"Reach $750/mo passive income.",reward:1000,check:function(p){return passive(p)>=750;}},
@@ -1166,7 +1169,7 @@ var ACHIEVEMENTS = [
  {id:"trusted",name:"Trusted Name",title:"the Trusted Name",desc:"Reach +3 standing with 2 factions.",check:function(p){return FACTIONS.filter(function(f){return standingOf(p,f.id)>=3;}).length>=2;}},
  {id:"contract_pro",name:"Contract Pro",title:"the Contract Pro",desc:"Complete 2 faction contracts.",check:function(p){return p.contractsDone.length>=2;}},
  {id:"district_hopper",name:"District Hopper",title:"the District Hopper",desc:"Attempt moves in 5 different districts.",check:function(p){return (p.stats.districtsActed||[]).length>=5;}},
- {id:"freedom",name:"Financially Free",title:"Financially Free",desc:"Passive income covers all your monthly expenses.",check:function(p){return passive(p)>=totalExp(p);}}
+ {id:"freedom",name:"Financially Free",title:"Financially Free",desc:"Passive income reaches your freedom target (40% of expenses in a Season, 65% in a Quick game, 100% in longer games).",check:function(p){return passive(p)>=freedomGoal(p);}}
 ];
 function achievementById(id){ return ACHIEVEMENTS.filter(function(a){return a.id===id;})[0] || null; }
 function awardTitle(p,title){
@@ -1229,10 +1232,10 @@ var STAKE_DC = {"500":-2,"2000":-1,"5000":0,"15000":2,"30000":4};
 var CATEGORIES = [
  {key:"shady",label:"Shady scheme",attr:"hus",tag:"none",baseDC:15,cost:"stake",re:/\b(scam|pyramid|steal|rob|illegal|bribe|launder|insider trading|ponzi)\b/i},
  {key:"rest",label:"Rest & recovery",attr:"rep",tag:"none",baseDC:8,cost:"flat300",re:/\b(rest|vacation|holiday|meditate|recover|sleep|therapy|take a break|recharge)\b/i},
- {key:"short",label:"Short / options play",attr:"ana",tag:"market",baseDC:14,cost:"half",re:/\b(short|put option|call option|options?)\b/i},
- {key:"pitch",label:"Investor pitch",attr:"hus",tag:"venture",baseDC:13,cost:"free",re:/\b(pitch|investor|angel|venture capital|funding|fundraise|seed round|raise money|raise capital)\b/i},
+ {key:"short",label:"Short / options play",attr:"ana",tag:"market",baseDC:14,cost:"half",re:/\b(short(?![-\w])|short[- ]?sell\w*|put options?|call options?|options trading)\b/i},
+ {key:"pitch",label:"Investor pitch",attr:"hus",tag:"venture",baseDC:13,cost:"pct5",re:/\b(pitch|investor|angel|venture capital|funding|fundraise|seed round|raise money|raise capital)\b/i},
  {key:"negotiate",label:"Negotiation",attr:"neg",tag:"learn",baseDC:12,cost:"free",re:/\b(promotion|salary|boss|pay rise|pay raise|a raise|bonus|contract rate|negotiate a raise|ask for a raise)\b/i},
- {key:"learn",label:"Learning",attr:"ana",tag:"learn",baseDC:10,cost:"learn",re:/\b(learn|study|course|certification|certificate|degree|training|class|skill|mentor|underwriting)\b/i},
+ {key:"learn",label:"Learning",attr:"ana",tag:"learn",baseDC:10,cost:"learn",re:/\b(learn|study|course|certification|certificate|degree|training|class|skill|underwriting)\b/i},
  {key:"content",label:"Content & audience",attr:"rep",tag:"content",baseDC:12,cost:"stake",re:/\b(youtube|tiktok|podcast|newsletter|content|audience|channel|blog|stream|followers|social media)\b/i},
  {key:"property",label:"Property deal",attr:"neg",tag:"property",baseDC:12,cost:"stake",re:/\b(house|property|rental|duplex|apartment|condo|land|real estate|fourplex|townhouse|building|flip)\b/i},
  {key:"loan",label:"Credit move",attr:"cre",tag:"credit",baseDC:11,cost:"free",re:/\b(loan|borrow|credit line|refinance|debt|mortgage|bank)\b/i},
@@ -1265,7 +1268,18 @@ function netWorth(p){
   var dv = p.debts.reduce(function(s,d){return s+d.amount;},0);
   return p.cash + av + stockValue(p) - dv - shortValue(p);
 }
-function freedomPct(p){ return Math.min(100, passive(p)/totalExp(p)*100); }
+function coverPct(p){ return passive(p)/totalExp(p)*100; }
+function freedomFactor(){ return S && S.freedomFactor ? S.freedomFactor : 1; }
+function freedomGoal(p){ return totalExp(p)*freedomFactor(); }
+function freedomPct(p){ return Math.min(100, passive(p)/freedomGoal(p)*100); }
+function freedomLabel(){ var f=freedomFactor(); return f>=1 ? "all of your monthly expenses" : Math.round(f*100)+"% of your monthly expenses"; }
+var BORROWED_NAMES = ["Bank loan","Credit facility","Investor note","Pitch investor note","Strings attached"];
+/* Cash you actually own: borrowed money and short-sale proceeds do not count toward "hold cash" goals. */
+function liquid(p){
+  var borrowed = p.debts.reduce(function(s,d){ return s + (BORROWED_NAMES.indexOf(d.name)>=0 ? d.amount : 0); },0);
+  return p.cash - borrowed - shortValue(p);
+}
+function growthOf(p){ return netWorth(p) - (p.stats ? p.stats.startNW : 0); }
 function currentQuest(p){ return p.questIdx < p.quests.length ? QUESTS[p.quests[p.questIdx]] : null; }
 function totalShares(p){ return Object.keys(TICKERS).reduce(function(s,k){return s+p.stocks[k];},0); }
 function factionById(id){ return FACTIONS.filter(function(f){return f.id===id;})[0] || null; }
@@ -1388,12 +1402,13 @@ function emergencyLoan(p){
     log("<b>"+esc(p.name)+"</b> ran out of cash — emergency bank loan +$5,000 (payment +$250/mo).");
   }
 }
-function checkFreedom(){
+function checkFreedom(final){
   if(S.phase==="over") return true;
-  var winners = S.players.filter(function(p){ return passive(p)>=totalExp(p); });
+  if(final!==true) return false; /* freedom is judged once per month at payday, so turn order cannot decide it */
+  var winners = S.players.filter(function(p){ return passive(p)>=freedomGoal(p); });
   if(winners.length){
-    winners.sort(function(a,b){ return passive(b)/totalExp(b)-passive(a)/totalExp(a); });
-    gameOver(winners[0], "Passive income "+money(passive(winners[0]))+"/mo now covers all expenses of "+money(totalExp(winners[0]))+"/mo. Work is optional.");
+    winners.sort(function(a,b){ return passive(b)/freedomGoal(b)-passive(a)/freedomGoal(a); });
+    gameOver(winners[0], "Passive income "+money(passive(winners[0]))+"/mo now reaches the freedom target of "+money(freedomGoal(winners[0]))+"/mo ("+freedomLabel()+"). Work is optional.");
     return true;
   }
   return false;
@@ -1484,13 +1499,13 @@ function newGame(){
     Object.keys(TICKERS).forEach(function(k){ stocks[k]=0; shorts[k]=0; });
     return {name:name,isBot:isBot,color:COLORS[i],profession:pr.title,archetype:archKey,
       attrs:attrs,level:1,xp:0,energy:10,district:0,salary:pr.salary,living:pr.living,tax:pr.tax,
-      cash:pr.cash,assets:[],stocks:stocks,shorts:shorts,
+      baseSalary:pr.salary,cash:pr.cash,assets:[],stocks:stocks,shorts:shorts,
       debts:[JSON.parse(JSON.stringify(pr.debt))],skills:0,joy:0,contacts:[],
       quests:QUESTS.map(function(_,qi){return qi;}),questIdx:0,
       standing:{thebank:0,landlords:0,founders:0,council:0,docks:0},contract:null,contractsDone:[],campaignPoints:0,
       allies:[],betrayed:[],secretGoal:0,secretDone:false,title:"",titles:[],achievements:[],proposedAlliance:false,
       stats:{auctionsWon:0,auctionBargains:0,pitchRaised:0,pitchInvested:0,alliances:0,syndicates:0,
-             betrayals:0,timesBetrayed:0,crits:0,critFails:0,phoenix:false,afterCritFail:false,
+             raises:0,betrayals:0,timesBetrayed:0,crits:0,critFails:0,phoenix:false,afterCritFail:false,
              wildsWins:0,allInWins:0,shortsOpened:0,districtsActed:[],
              startNW:pr.cash-pr.debt.amount,lowestNW:pr.cash-pr.debt.amount,dipped:false},
       lastAssetAuctionRound:0,lastSyndicateRound:0,lastAllianceRound:0};
@@ -1509,7 +1524,7 @@ function newGame(){
   var story = STORY_CAMPAIGNS.filter(function(c){return c.id===$("campaignSel").value;})[0] || STORY_CAMPAIGNS[0];
   var prices={},history={},change={};
   Object.keys(TICKERS).forEach(function(k){ prices[k]=TICKERS[k].price; history[k]=[TICKERS[k].price]; change[k]=0; });
-  S = {players:players,current:0,round:1,maxRounds:maxRounds,phase:"act",ap:2,pending:null,
+  S = {players:players,current:0,firstSeat:0,turnCount:1,freedomFactor:(maxRounds<=6?0.4:(maxRounds<=12?0.65:1)),round:1,maxRounds:maxRounds,phase:"act",ap:2,pending:null,
        narration:"",outcome:"",rollMath:"",d20:20,prices:prices,history:history,change:change,
        campaign:pick(CAMPAIGNS),headline:"",log:[],winner:null,token:1,hook:null,
        story:story,chapter:0,choicesMade:[],worldMod:null,chapterAwarded:{},epilogue:"",
@@ -1518,7 +1533,7 @@ function newGame(){
   S.pitchTitleDraft = S.pitchPrompt;
   S.headline = S.campaign.name+" — "+S.campaign.desc;
   S.narration = "Welcome to <b>"+esc(story.name)+"</b>. "+esc(story.tagline);
-  S.outcome = "How it works: each month you get <b>2 actions</b>. Pick a move below and roll the dice. You win when your passive income (rent, business profit, dividends) covers your monthly expenses — or hold the highest net worth after month "+maxRounds+".";
+  S.outcome = "How it works: each month you get <b>2 actions</b>. Pick a move below and roll the dice. You win when your passive income (rent, business profit, dividends) reaches "+freedomLabel()+" — judged at each month-end — or grow your net worth the most by month "+maxRounds+".";
   log("New campaign — "+players.map(function(p){return esc(p.name)+" the "+ARCHETYPES[p.archetype].name+" ("+p.profession+")";}).join(", ")+".");
   log("<b>Campaign:</b> "+esc(story.name)+" — Chapter 1: "+esc(story.chapters[0].name)+". Objective: "+esc(story.chapters[0].objective.desc));
   log("<b>Monthly event (drawn in-app):</b> "+esc(S.headline));
@@ -1543,12 +1558,14 @@ function costFor(cat,stake){
   if(cat.cost==="free") return 0;
   if(cat.cost==="half") return Math.round(stake/2);
   if(cat.cost==="flat300") return 300;
+  if(cat.cost==="pct5") return Math.max(100,Math.round(stake*0.05)); /* deck, travel, lost days */
   if(cat.cost==="learn") return Math.min(3000,Math.round(stake/2));
   return stake;
 }
 function signed(n){ return (n>0?"+":"")+n; }
-function planFor(p,text,stake,riskKey,approachSel){
-  var cat = parseCategory(text);
+function categoryByKey(key){ return CATEGORIES.filter(function(c){return c.key===key;})[0] || null; }
+function planFor(p,text,stake,riskKey,approachSel,catSel){
+  var cat = (catSel && catSel!=="auto" && categoryByKey(catSel)) || parseCategory(text);
   var approach = (approachSel && approachSel!=="auto") ? approachSel : cat.attr;
   var risk = RISKS[riskKey] || RISKS.balanced;
   var dist = districtOf(p);
@@ -1610,7 +1627,7 @@ function pricingBreakdownHtml(p,plan){
   var afford = plan.cost<=p.cash;
   var html = '<div class="price-head"><span class="ptitle">Roll '+Math.max(1,plan.need)+' or higher to succeed</span>'+
     '<span class="pdc">≈'+plan.chance+'%</span></div>'+
-    '<div class="price-sub">This counts as: '+esc(plan.cat.label)+' · costs '+money(plan.cost)+' up front'+
+    '<div class="price-sub"><b>Counted as: '+esc(plan.cat.label)+'</b> (wrong? pick a Move type under Fine-tune) · costs '+money(plan.cost)+' up front'+
     (afford?"":' · <span class="down">you only hold '+money(p.cash)+' cash</span>')+
     (plan.faction && factionRewardMult(p,plan.faction)>1 ? ' · '+esc(plan.faction.name)+' favour boosts rewards by '+Math.round((factionRewardMult(p,plan.faction)-1)*100)+'%' : '')+'</div>'+
     '<details class="why" id="pricingWhy"'+(pricingWhyOpen?" open":"")+'><summary>Why this difficulty? (optional)</summary>'+
@@ -1659,16 +1676,18 @@ function applyBenefit(p,plan,text,scale){
     case "pitch": {
       var amount = Math.round(stake*scale);
       p.cash += amount;
-      var note = Math.round(amount*0.55);
-      p.debts.push({name:"Investor note",amount:note,payment:Math.max(20,Math.round(amount*0.008)),rate:0.08});
+      var note = amount; /* investors own a claim worth what they paid in: capital, not free money */
+      var notePay = Math.max(20,Math.round(amount*0.02));
+      p.debts.push({name:"Investor note",amount:note,payment:notePay,rate:0.08});
       var extra = "";
       if(scale>=1.35){ extra = " "+addContact(p)+" joins your contacts."; }
-      return "The investor wires <b>"+money(amount)+"</b>. An investor note of "+money(note)+" ("+money(Math.max(20,Math.round(amount*0.008)))+"/mo) goes on your sheet — funding is a claim on your future."+extra;
+      return "The investor wires <b>"+money(amount)+"</b>. An investor claim of "+money(note)+" ("+money(notePay)+"/mo) goes on your sheet — funding is a claim on your future, not free money."+extra;
     }
     case "property": {
-      var loan = stake*3, cf = stake*0.038*scale;
-      addAsset(p,title,"property",stake*4,loan,cf);
-      return "<b>"+esc(title)+"</b> is yours: value "+money(stake*4)+", loan "+money(loan)+", cash flow <b>+"+money(cf)+"/mo</b> after the mortgage. Cash-on-cash "+Math.round(cf*12/stake*100)+"%/year.";
+      var loan = stake*3, pval = stake*4;
+      var cf = Math.max(10, pval*0.0095*scale - loan*0.004); /* rent minus mortgage interest: leverage cuts both ways */
+      addAsset(p,title,"property",pval,loan,cf);
+      return "<b>"+esc(title)+"</b> is yours: value "+money(pval)+", loan "+money(loan)+", rent minus mortgage interest <b>+"+money(cf)+"/mo</b>. Cash-on-cash "+Math.round(cf*12/stake*100)+"%/year, plus slow appreciation.";
     }
     case "content": {
       var ccf = stake*0.032*scale;
@@ -1677,22 +1696,31 @@ function applyBenefit(p,plan,text,scale){
       return "<b>"+esc(title)+"</b> finds its audience: <b>+"+money(ccf)+"/mo</b> in royalties and sponsors"+(scale>=1?", and your Reputation grows":"")+".";
     }
     case "market": {
-      var back = Math.round(stake*(scale<1 ? 0.55+0.65*scale : 1+0.55*scale));
-      p.cash += back;
-      return "You close the trade for <b>"+money(back)+"</b> — "+(back>=stake?"a profit of "+money(back-stake):"a loss of "+money(stake-back))+" on "+money(stake)+" risked.";
+      var deg = (plan.deg!==undefined) ? plan.deg : scale;
+      var back = Math.round(stake*(deg<1 ? 0.55+0.65*deg : 1+0.30*scale));
+      var tk = /nova|tech/i.test(text) ? "TECH" : /solara|energy/i.test(text) ? "NRGY" : /medcore|health/i.test(text) ? "HLTH" : /bank/i.test(text) ? "BANK" : /crypto|bitcoin|ethereum/i.test(text) ? "TECH" : pick(Object.keys(TICKERS));
+      var sh = Math.floor(back/S.prices[tk]), spent = Math.round(sh*S.prices[tk]);
+      p.stocks[tk] += sh; p.cash += back - spent;
+      return "You close the trade at <b>"+money(back)+"</b> of value ("+(back>=stake?"+"+money(back-stake):"-"+money(stake-back))+" on "+money(stake)+" risked) and the position lands in your portfolio: <b>"+sh+" shares of "+esc(TICKERS[tk].name)+"</b> at "+money(S.prices[tk])+". From here the price, and its dividends, are real.";
     }
     case "short": {
-      var profit = Math.round(stake*0.45*scale);
+      var profit = Math.round(stake*0.35*scale);
       p.cash += plan.cost + profit;
       return "The price breaks your way. Margin returned plus <b>"+money(profit)+" profit</b>. Being right about downside pays too.";
     }
     case "negotiate": {
-      var raise = Math.min(650,Math.round(stake*0.022*scale));
+      var base = p.baseSalary || p.salary;
+      var headroom = Math.max(0, Math.round(base*1.5) - p.salary);
+      var raise = Math.min(headroom, Math.round(Math.min(650,stake*0.022*scale) * Math.pow(0.6,p.stats.raises||0)));
+      p.stats.raises = (p.stats.raises||0) + 1;
       p.salary += raise;
-      return "Salary rises by <b>"+money(raise)+"/mo</b> to "+money(p.salary)+"/mo. Not passive — but it funds assets.";
+      if(raise<=0) return "Your boss smiles and shakes his head: you are already at the top of your pay band. Raises shrink with each ask and stop at 150% of your starting salary.";
+      return "Salary rises by <b>"+money(raise)+"/mo</b> to "+money(p.salary)+"/mo. Each further ask is worth less, and pay tops out at 150% of where you started. Not passive — but it funds assets.";
     }
     case "learn": {
-      var sraise = Math.min(500,Math.round(stake*0.018*scale));
+      var lbase = p.baseSalary || p.salary;
+      var lroom = Math.max(0, Math.round(lbase*1.5) - p.salary);
+      var sraise = Math.min(lroom, 500, Math.round(plan.cost*0.035*scale)); /* the raise follows what you actually paid, not the stake */
       p.salary += sraise; p.skills++;
       var bonus = "";
       if(scale>=1.35){ p.attrs.ana = Math.min(20,p.attrs.ana+1); bonus = " Analysis rises to "+p.attrs.ana+"."; }
@@ -1715,17 +1743,16 @@ function applyBenefit(p,plan,text,scale){
       if(p.assets.length){
         var best = p.assets.slice().sort(function(a,b){return (b.value-b.loan)-(a.value-a.loan);})[0];
         var equity = best.value-best.loan;
-        var proceeds = Math.round(equity*(0.9+0.3*scale));
+        var proceeds = Math.round(equity*Math.min(1.05,0.85+0.1*scale));
         p.assets.splice(p.assets.indexOf(best),1);
         p.cash += proceeds;
         return "You sell <b>"+esc(best.name)+"</b> for <b>"+money(proceeds)+"</b> equity. Passive income drops "+money(best.cashflow)+"/mo — redeploy wisely.";
       }
-      var found = Math.round(stake*0.35*scale);
-      p.cash += found;
-      return "You sell what you can find for <b>"+money(found)+"</b>. Every asset starts somewhere.";
+      return "There was nothing to sell.";
     }
     case "gamble": {
-      var win = Math.round(stake*(scale<1 ? 0.4+scale : 1.2+scale));
+      var gdeg = (plan.deg!==undefined) ? plan.deg : scale;
+      var win = Math.round(stake*(gdeg<1 ? 0.4+gdeg : 1+0.8*scale));
       p.cash += win;
       return "The gamble lands: <b>"+money(win)+"</b> back on "+money(stake)+". The Wealth Master notes this is not a strategy.";
     }
@@ -1742,8 +1769,8 @@ function applyBenefit(p,plan,text,scale){
     }
     default: { /* venture / generic */
       var vcf = stake*0.04*scale;
-      addAsset(p,title,"venture",stake*(0.9+0.4*scale),0,vcf);
-      return "<b>"+esc(title)+"</b> is alive: asset value "+money(stake*(0.9+0.4*scale))+", cash flow <b>+"+money(vcf)+"/mo</b>.";
+      addAsset(p,title,"venture",stake*(0.85+0.15*scale),0,vcf);
+      return "<b>"+esc(title)+"</b> is alive: asset value "+money(stake*(0.85+0.15*scale))+", cash flow <b>+"+money(vcf)+"/mo</b>.";
     }
   }
 }
@@ -1755,14 +1782,19 @@ var FLAVOUR = {
   fail:"The market, the room, the timing — something refuses. The ledger records the lesson.",
   critfail:"A spectacular misfire. Somewhere, an accountant winces."
 };
-function performAction(p,text,stake,riskKey,approachSel){
+function performAction(p,text,stake,riskKey,approachSel,catSel){
   if(S.phase!=="act" || S.ap<=0) return;
   text = (text||"").trim();
   if(!text){
     S.narration = "The Wealth Master waits. Describe a move — anything at all — and it will be priced.";
     S.outcome = ""; renderAll(); return;
   }
-  var plan = planFor(p,text,stake,riskKey,approachSel);
+  var plan = planFor(p,text,stake,riskKey,approachSel,catSel);
+  if(plan.cat.key==="sell" && !p.assets.length){
+    S.narration = "“There is nothing on your balance sheet to sell,” says the Wealth Master. “Build an asset first.”";
+    S.outcome = "No action spent — a sale needs an asset to sell.";
+    S.rollMath = ""; renderAll(); return;
+  }
   if(plan.cost > p.cash){
     S.narration = "“Bold,” says the Wealth Master, “but that move needs "+money(plan.cost)+" up front and you hold "+money(p.cash)+". Borrow at the bank, shrink the stake, or pitch someone else's money.”";
     S.outcome = "No action spent — the attempt never left the table.";
@@ -1807,6 +1839,7 @@ function resolveAction(p,plan,text,roll){
   else if(total>=plan.dc-3){ degree="partial"; scale=0.55; }
   else { degree="fail"; scale=0; }
   var rewardScale = scale * plan.risk.mult * (wilds?1.4:1) * factionRewardMult(p,plan.faction);
+  plan.deg = scale; /* the dice result alone, before risk/district multipliers */
   var xpGain = {crit:80,great:60,success:45,partial:30,fail:15,critfail:15}[degree] + plan.risk.xp;
   if(p.stats.districtsActed.indexOf(plan.district.id)<0) p.stats.districtsActed.push(plan.district.id);
   if(degree==="crit") p.stats.crits++;
@@ -1871,7 +1904,7 @@ function resolveAction(p,plan,text,roll){
     }
     log("<b>"+esc(p.name)+"</b> rolled "+total+" vs DC "+plan.dc+" — "+degree+".");
   } else {
-    var salvageRate = {venture:0.25,property:0.25,content:0.25,market:0.35,partner:0.25}[plan.cat.key] || 0;
+    var salvageRate = {venture:0.4,property:0.4,content:0.4,market:0.35,partner:0.4}[plan.cat.key] || 0;
     var salvage = Math.round(plan.cost*salvageRate);
     if(salvage>0){ p.cash += salvage; notes.push("You salvage <b>"+money(salvage)+"</b> from the wreckage."); }
     else if(plan.cost>0) notes.push("The "+money(plan.cost)+" stake is gone.");
@@ -2131,17 +2164,17 @@ function finishPitch(){
   if(pt.raised>0){
     pitcher.cash += pt.raised;
     var cf = Math.round(pt.raised*0.035*pt.scale);
-    addAsset(pitcher,assetTitle(pt.title,null),"venture",pt.raised*1.1,0,cf);
-    var noteAmt = Math.round(pt.raised*0.35);
-    pitcher.debts.push({name:"Pitch investor note",amount:noteAmt,payment:Math.max(15,Math.round(pt.raised*0.008)),rate:0.08});
+    addAsset(pitcher,assetTitle(pt.title,null),"venture",pt.raised*0.1,0,cf);
+    var noteAmt = pt.raised; /* the investors' claim is worth what they paid in */
+    pitcher.debts.push({name:"Pitch investor note",amount:noteAmt,payment:Math.max(15,Math.round(pt.raised*0.015)),rate:0.08});
     pt.decisions.forEach(function(d){
       if(d.amount>0){
         S.players[d.idx].stats.pitchInvested += d.amount;
-        addAsset(S.players[d.idx],"Pitch stake: "+pt.title,"venture",d.amount*0.95,0,Math.round(d.amount*0.012*pt.scale));
+        addAsset(S.players[d.idx],"Pitch stake: "+pt.title,"venture",d.amount*0.95,0,Math.round(d.amount*0.016*pt.scale));
       }
     });
     pitcher.stats.pitchRaised += pt.raised;
-    msg = "<b>Funded!</b> "+esc(pitcher.name)+" raises <b>"+money(pt.raised)+"</b> for “"+esc(pt.title)+"” — venture paying <b>"+money(cf)+"/mo</b>, investor note "+money(noteAmt)+" on the sheet. Investors book pitch stakes paying monthly.";
+    msg = "<b>Funded!</b> "+esc(pitcher.name)+" raises <b>"+money(pt.raised)+"</b> for “"+esc(pt.title)+"” — venture paying <b>"+money(cf)+"/mo</b>, investor claim "+money(noteAmt)+" on the sheet (what the investors paid in is owed back as the business grows). Investors book pitch stakes paying monthly.";
     if(pt.raised>=2500) msg += standingNote(pitcher,factionById("founders"),1);
     log("<b>Pitch battle:</b> "+esc(pitcher.name)+" raised "+money(pt.raised)+" for “"+esc(pt.title)+"”.");
   } else {
@@ -2299,12 +2332,14 @@ function monthEnd(){
     p.assets.forEach(function(a){
       if(a.kind==="property"){ a.value = Math.round(a.value*1.004); }
       else {
-        var drift = rnd(-0.05,0.08);
+        var drift = rnd(-0.10,0.09); /* ventures can sour as well as grow */
         a.cashflow = Math.max(10,Math.round(a.cashflow*(1+drift)));
         a.value = Math.round(a.value*(1+drift*0.6));
       }
       a.loan = Math.max(0, a.loan - a.loanPayment*0.35);
     });
+    var sv = shortValue(p);
+    if(sv>0){ var fee = Math.round(sv*0.02); p.cash -= fee; log("<b>"+esc(p.name)+"</b> pays a "+money(fee)+" borrow fee on "+money(sv)+" of shorted shares."); }
     p.energy = Math.min(10,p.energy+3);
     emergencyLoan(p);
     checkQuests(p);
@@ -2313,12 +2348,12 @@ function monthEnd(){
   S.campaign.bias += currentChapter().bias;
   marketMove("Month-end.");
   S.campaign.bias -= currentChapter().bias;
-  if(checkFreedom()) return;
+  if(checkFreedom(true)) return;
   if(S.round>=S.maxRounds){
     awardChapter(S.chapter);
     S.players.forEach(function(pl){ checkAchievements(pl); });
-    var ranked = S.players.slice().sort(function(a,b){ return netWorth(b)-netWorth(a) || b.campaignPoints-a.campaignPoints || b.joy-a.joy || (b.achievements?b.achievements.length:0)-(a.achievements?a.achievements.length:0); });
-    gameOver(ranked[0], "Final month reached — highest net worth wins: "+money(netWorth(ranked[0]))+".");
+    var ranked = S.players.slice().sort(function(a,b){ return growthOf(b)-growthOf(a) || b.campaignPoints-a.campaignPoints || b.joy-a.joy || (b.achievements?b.achievements.length:0)-(a.achievements?a.achievements.length:0); });
+    gameOver(ranked[0], "Final month reached — biggest net-worth growth wins: "+money(growthOf(ranked[0]))+" gained (net worth "+money(netWorth(ranked[0]))+").");
     return;
   }
   var oldChapter = S.chapter;
@@ -2332,7 +2367,8 @@ function monthEnd(){
   S.pitchTitleDraft = S.pitchPrompt;
   S.headline = S.campaign.name+" — "+S.campaign.desc;
   log("<b>Monthly event (drawn in-app):</b> "+esc(S.headline));
-  S.current = 0;
+  S.firstSeat = (S.firstSeat+1)%S.players.length;
+  S.current = S.firstSeat; S.turnCount = 1;
   if(chapterChanged){
     var ch = currentChapter();
     log("<b>"+esc(S.story.name)+"</b> — Chapter "+(S.chapter+1)+": "+esc(ch.name)+". Objective: "+esc(ch.objective.desc));
@@ -2351,8 +2387,9 @@ function monthEnd(){
 function endTurn(){
   if(S.phase!=="act") return;
   S.token++;
-  if(S.current>=S.players.length-1){ monthEnd(); return; }
-  S.current++;
+  S.turnCount++;
+  if(S.turnCount>S.players.length){ monthEnd(); return; }
+  S.current = (S.current+1)%S.players.length;
   var p = cur();
   S.narration = p.isBot
     ? esc(p.name)+" the "+ARCHETYPES[p.archetype].name+" studies the map…"
@@ -2371,10 +2408,17 @@ function trade(k,dir){
     log("<b>"+esc(p.name)+"</b> sold 10 "+k+" at "+money(price)+"."); }
   checkQuests(p); renderAll();
 }
+function shortCap(p){ return Math.max(1500, 0.5*Math.max(0,netWorth(p))); }
 function shortTrade(k,dir){
   if(!canActFree()) return;
   var p=cur(), price=S.prices[k];
-  if(dir>0){ p.cash+=price*10-commissionFor(p); p.shorts[k]+=10; p.stats.shortsOpened+=10;
+  if(dir>0){
+    var cap = shortCap(p);
+    if(shortValue(p)+price*10 > cap){
+      S.outcome = "Short limit reached: the broker will not lend more than "+money(cap)+" of shares (half your net worth, minimum $1,500). Cover some shares first.";
+      renderAll(); return;
+    }
+    p.cash+=price*10-commissionFor(p); p.shorts[k]+=10; p.stats.shortsOpened+=10;
     log("<b>"+esc(p.name)+"</b> shorted 10 "+k+" at "+money(price)+" — shares owed are now a liability."); }
   else { var cost=price*10+commissionFor(p); if(p.shorts[k]<10||p.cash<cost) return; p.cash-=cost; p.shorts[k]-=10;
     log("<b>"+esc(p.name)+"</b> covered 10 "+k+" at "+money(price)+"."); }
@@ -2581,7 +2625,7 @@ function renderStrip(){
       '<div><span>Monthly CF</span><b class="'+(monthlyCF(p)>=0?"up":"down")+'">'+money(monthlyCF(p))+'</b></div>'+
       '<div><span>Energy</span><b>'+p.energy+'/10</b></div></div>'+
       '<div class="meter"><i style="width:'+freedomPct(p)+'%"></i></div>'+
-      '<div class="meterlab">Freedom: passive '+money(passive(p))+' / expenses '+money(totalExp(p))+' per month ('+Math.round(freedomPct(p))+'%) · in '+districtOf(p).name+' · '+p.campaignPoints+' campaign pts'+(p.contract?' · contract: '+esc(factionById(p.contract).contract.name):'')+(p.title?' · '+esc(p.title):'')+' · '+(p.achievements?p.achievements.length:0)+'/'+ACHIEVEMENTS.length+' achievements'+(p.allies.length?' · allied with '+p.allies.map(function(ai){return esc(S.players[ai].name);}).join(', '):'')+'</div></div>';
+      '<div class="meterlab">Freedom: passive '+money(passive(p))+' / target '+money(freedomGoal(p))+' per month ('+Math.round(freedomPct(p))+'%) · in '+districtOf(p).name+' · '+p.campaignPoints+' campaign pts'+(p.contract?' · contract: '+esc(factionById(p.contract).contract.name):'')+(p.title?' · '+esc(p.title):'')+' · '+(p.achievements?p.achievements.length:0)+'/'+ACHIEVEMENTS.length+' achievements'+(p.allies.length?' · allied with '+p.allies.map(function(ai){return esc(S.players[ai].name);}).join(', '):'')+'</div></div>';
   }).join("");
 }
 /* One plain instruction at the top of the Play panel: what to do right now. */
@@ -2617,9 +2661,9 @@ function renderTurn(){
   $("questBox").innerHTML = q
     ? "<b>Side goal — "+esc(q.name)+":</b> "+esc(q.desc)+" Reward "+money(q.reward)+"."+
       (S.hook?"<br><span style=\"color:var(--muted)\">Idea: "+esc(S.hook.text)+"</span>":"")
-    : "<b>Side goals complete.</b> Only freedom remains — passive income covering your expenses.";
+    : "<b>Side goals complete.</b> Only freedom remains — passive income reaching your freedom target.";
   if(S.winner){
-    var ranked = S.players.slice().sort(function(a,b){ return netWorth(b)-netWorth(a) || b.campaignPoints-a.campaignPoints || b.joy-a.joy || (b.achievements?b.achievements.length:0)-(a.achievements?a.achievements.length:0); });
+    var ranked = S.players.slice().sort(function(a,b){ return growthOf(b)-growthOf(a) || b.campaignPoints-a.campaignPoints || b.joy-a.joy || (b.achievements?b.achievements.length:0)-(a.achievements?a.achievements.length:0); });
     $("winnerBox").innerHTML = '<div class="winner"><h3>'+esc(S.winner.name)+' wins the campaign</h3><div>'+
       ranked.map(function(x,i){ return (i+1)+". "+esc(x.name)+" — Lv "+x.level+" "+ARCHETYPES[x.archetype].name+", net worth "+money(netWorth(x))+", passive "+money(passive(x))+"/mo, "+x.campaignPoints+" campaign pts, titles: "+esc(titlesText(x))+" ("+(x.achievements?x.achievements.length:0)+"/"+ACHIEVEMENTS.length+" achievements)"; }).join("<br>")+
       '</div><div style="margin-top:9px">'+S.epilogue+'</div></div>';
@@ -2724,7 +2768,7 @@ function updatePreview(){
   var p = cur();
   var text = $("freeText").value;
   var stake = parseInt($("stakeSel").value,10);
-  var plan = planFor(p,text,stake,$("riskSel").value,$("approachSel").value);
+  var plan = planFor(p,text,stake,$("riskSel").value,$("approachSel").value,$("catSel").value);
   $("previewBox").innerHTML = pricingBreakdownHtml(p,plan);
   var why = $("pricingWhy");
   if(why) why.addEventListener("toggle",function(){ pricingWhyOpen = why.open; });
@@ -2784,7 +2828,7 @@ function renderMarket(){
       '<div class="meta"><span>Dividend $'+t.div.toFixed(2)+'/share/mo</span><span>'+esc(p.name)+' holds '+held+' · short '+shorted+'</span></div>'+
       '<div class="tradebtns"><button type="button" data-buy="'+k+'"'+((canTrade&&p.cash>=price*10+5)?"":" disabled")+'>Buy 10 · '+money(price*10+comm)+'</button>'+
       '<button type="button" data-sell="'+k+'"'+((canTrade&&held>=10)?"":" disabled")+'>Sell 10 · '+money(price*10-comm)+'</button>'+
-      '<button type="button" data-short="'+k+'"'+(canTrade?"":" disabled")+'>Short 10 · +'+money(price*10-comm)+'</button>'+
+      '<button type="button" data-short="'+k+'"'+((canTrade&&shortValue(p)+price*10<=shortCap(p))?"":" disabled")+'>Short 10 · +'+money(price*10-comm)+'</button>'+
       '<button type="button" data-cover="'+k+'"'+((canTrade&&shorted>=10&&p.cash>=price*10+5)?"":" disabled")+'>Cover 10 · '+money(price*10+comm)+'</button></div></div>';
   }).join("");
   $("marketBox").querySelectorAll("[data-buy]").forEach(function(b){ b.addEventListener("click",function(){ trade(b.getAttribute("data-buy"),1); }); });
@@ -2867,7 +2911,7 @@ function renderSheets(){
         '<div><div class="lab">Net worth</div><div class="val">'+money(netWorth(p))+'</div></div>'+
         '<div><div class="lab">Monthly cash flow</div><div class="val '+(cf>=0?"up":"down")+'">'+(cf>=0?"+":"")+money(cf)+'</div></div>'+
         '<div class="wide"><div class="lab">Freedom — passive income vs expenses</div>'+
-          '<div class="freedomline">'+money(passive(p))+'/mo <span>passive ·</span> '+money(totalExp(p))+'/mo <span>expenses · '+Math.round(freedomPct(p))+'% covered</span></div>'+
+          '<div class="freedomline">'+money(passive(p))+'/mo <span>passive ·</span> '+money(freedomGoal(p))+'/mo <span>freedom target · '+Math.round(freedomPct(p))+'% reached</span></div>'+
           '<div class="meter"><i style="width:'+freedomPct(p)+'%"></i></div></div>'+
       '</div>'+
       '<div class="bs-group"><div class="bs-head">What you own</div><dl class="kv">'+
@@ -3140,14 +3184,15 @@ $("chipBox").querySelectorAll("[data-example]").forEach(function(btn){
     scrollToGameEl($("composerBox"));
   });
 });
-["freeText","stakeSel","approachSel","riskSel"].forEach(function(id){
+$("catSel").innerHTML = '<option value="auto" selected>Auto — read my words</option>' + CATEGORIES.map(function(c){ return '<option value="'+c.key+'">'+esc(c.label)+'</option>'; }).join("");
+["freeText","stakeSel","approachSel","riskSel","catSel"].forEach(function(id){
   $(id).addEventListener("input",updatePreview);
   $(id).addEventListener("change",updatePreview);
 });
 $("rollBtn").addEventListener("click",function(){
   var p = cur();
   if(p.isBot) return;
-  performAction(p,$("freeText").value,parseInt($("stakeSel").value,10),$("riskSel").value,$("approachSel").value);
+  performAction(p,$("freeText").value,parseInt($("stakeSel").value,10),$("riskSel").value,$("approachSel").value,$("catSel").value);
 });
 $("endBtn").addEventListener("click",endTurn);
 $("loanBtn").addEventListener("click",takeLoan);
