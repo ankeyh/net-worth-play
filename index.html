@@ -653,7 +653,7 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
 
       <section class="panel rules" id="panel-rules" role="tabpanel" hidden>
         <div id="rulesContent">
-        <h3>Net Worth: Wealth Master Edition — rules draft v0.5</h3>
+        <h3>Net Worth: Wealth Master Edition — rules draft v0.6</h3>
         <p><b>Players:</b> 2–4 · <b>Ages:</b> 12+ · <b>Time:</b> 30–90 minutes. The default game is a <b>Season of 6 months</b>, with the four campaign chapters compressed so the full story arc lands in one sitting; 12/20/30-month campaigns stretch the same chapters out. This book describes the app as it plays today — Season default, bot syndicates and betrayals, district banners and shortcuts, the light Blueprint Map board, and titles &amp; achievements (§16). A role-playing game of money: the app is the <b>Wealth Master (GM)</b>, the board is a map of districts, and there is no fixed move list. You describe what your character attempts; the GM prices it, sets a difficulty, and rolls. The one anchor that never moves is the <b>balance sheet</b> — every wild idea must land as an asset, a liability, cash, or monthly cash flow.</p>
 
         <details open><summary>1 · Objective — freedom, not bankruptcy</summary>
@@ -1147,7 +1147,7 @@ var SECRET_GOALS = [
  {name:"Quiet Compounder",title:"the Quiet Compounder",desc:"Reach $750/mo passive income.",reward:1000,check:function(p){return passive(p)>=750;}},
  {name:"Empire Builder",title:"the Empire Builder",desc:"Reach $25,000 net worth.",reward:1000,check:function(p){return netWorth(p)>=25000;}}
 ];
-/* Titles & achievements (rules v0.5 §16): public, collectible, no cash or points.
+/* Titles & achievements (rules v0.6 §16): public, collectible, no cash or points.
    The Character catalog and the rule-book list are both generated from this table. */
 var ACHIEVEMENTS = [
  {id:"shark",name:"Shark",title:"the Shark",desc:"Win 2 auctions at the table.",check:function(p){return p.stats.auctionsWon>=2;}},
