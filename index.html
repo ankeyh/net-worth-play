@@ -333,8 +333,27 @@ footer{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55;backgr
   .sheet-summary .val{font-size:26px}
 }
 @media (min-width:1021px){
-  .layout{grid-template-columns:minmax(0,1fr) 470px;gap:16px}
-  .boardwrap{position:sticky;top:14px}
+  /* Extra height gives the sticky board + panel room to stay pinned at the
+     top of the screen instead of scrolling away with the page. */
+  .layout{grid-template-columns:minmax(0,1fr) 470px;gap:16px;min-height:calc(100dvh + 420px)}
+  /* Board stays put and is sized to fit the screen height (banner + legend
+     included), so every district stays in view while the panel scrolls. */
+  .boardwrap{position:sticky;top:14px;width:100%;max-width:min(100%,max(460px,calc((100dvh - 215px)*1.08)));margin-inline:auto}
+  /* Centre tile scales with screen height so it never spills over districts. */
+  .center{overflow:hidden;padding:7px 8px;gap:2px}
+  .center .brand{font-size:clamp(14px,1.9dvh,21px);line-height:1.15}
+  .center .roundlab{font-size:10px;line-height:1.3}
+  .center .headline{font-size:clamp(11.5px,1.45dvh,15px);line-height:1.3}
+  .center .eq{font-size:clamp(10px,1.25dvh,13px);line-height:1.35}
+  .d20{width:clamp(42px,5.2dvh,74px);height:clamp(42px,5.2dvh,74px);font-size:clamp(19px,2.6dvh,34px)}
+  /* Right panel is fixed in place with its own independent scroll:
+     scrolling inside it never scrolls the page or moves the board. */
+  .sidebar{position:sticky;top:14px;height:calc(100dvh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:66px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sidebar::-webkit-scrollbar{width:10px}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--panel)}
+  .sidebar::-webkit-scrollbar-track{background:transparent}
+  /* Tab bar stays pinned at the top of the panel while its content scrolls. */
+  .tabs{position:sticky;top:0;z-index:6;background:linear-gradient(180deg,#ffffff,#eef6fb);box-shadow:0 6px 14px rgba(23,68,105,.10)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -2563,6 +2582,18 @@ function maybeBot(){
 /* ---------- rendering ---------- */
 function scrollToGameEl(el){
   if(!el) return;
+  /* Inside the right panel on wide screens, scroll only the panel itself —
+     never the page — so the district board stays exactly where it is. */
+  var sidebar = document.querySelector(".sidebar");
+  if(sidebar && sidebar.contains(el) && sidebar.scrollHeight>sidebar.clientHeight+1 &&
+     window.getComputedStyle(sidebar).overflowY==="auto"){
+    var sr = sidebar.getBoundingClientRect(), r0 = el.getBoundingClientRect();
+    var tabs = sidebar.querySelector(".tabs");
+    var tabsH = tabs ? tabs.getBoundingClientRect().height : 0;
+    if(r0.top>=sr.top+tabsH && r0.bottom<=sr.bottom) return;
+    sidebar.scrollTop += (r0.top - sr.top - tabsH - 12);
+    return;
+  }
   var r = el.getBoundingClientRect();
   if(r.top>=0 && r.bottom<=window.innerHeight) return;
   el.scrollIntoView({behavior:"auto",block:"center"});
@@ -3232,6 +3263,9 @@ function renderAll(){
 function switchTab(tab){
   document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===tab?"true":"false"); });
   ["play","world","hero","market","sheets","rules"].forEach(function(t){ $("panel-"+t).hidden = t!==tab; });
+  /* Each tab starts at the top of the independently scrolling right panel. */
+  var sidebar = document.querySelector(".sidebar");
+  if(sidebar) sidebar.scrollTop = 0;
 }
 document.querySelectorAll(".tabs button").forEach(function(btn){
   btn.addEventListener("click",function(){ switchTab(btn.getAttribute("data-tab")); });
